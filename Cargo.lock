@@ -213,7 +213,7 @@ dependencies = [
 name = "andromeda-core"
 version = "0.0.1"
 dependencies = [
- "base64 0.22.1",
+ "base64 0.23.1",
  "md5",
  "rand 0.8.8",
  "reqwest",
