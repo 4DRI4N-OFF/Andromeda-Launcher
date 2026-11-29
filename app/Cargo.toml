@@ -20,7 +20,7 @@ tracing-appender = "0.2"
 slint-build = "1"
 
 [target.'cfg(windows)'.dependencies]
-wry = "=0.55.1"
+wry = "=0.57.4"
 tao = "=0.34.8"
 
 [target.'cfg(windows)'.build-dependencies]
