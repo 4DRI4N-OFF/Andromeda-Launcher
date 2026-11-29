@@ -211,7 +211,10 @@ impl Runtime {
             return;
         }
         if self.log_guard.is_none() {
-            prune_old_logs(&self.dir.join("logs"), Duration::from_secs(14 * 24 * 60 * 60));
+            prune_old_logs(
+                &self.dir.join("logs"),
+                Duration::from_secs(14 * 24 * 60 * 60),
+            );
             let appender = match tracing_appender::rolling::Builder::new()
                 .rotation(tracing_appender::rolling::Rotation::DAILY)
                 .filename_prefix("andromeda.log")

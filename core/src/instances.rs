@@ -564,6 +564,37 @@ mod tests {
         );
         fs::remove_dir_all(root).unwrap();
     }
+    #[test]
+    fn trash_restore_order_survives_a_restart() {
+        let root = temp();
+        let a = create(&root, "One", "Player", 2048).unwrap();
+        let b = create(&root, "Two", "Player", 2048).unwrap();
+        assert!(last_trashed(&root).is_none());
+        trash(&root, &a.id).unwrap();
+        trash(&root, &b.id).unwrap();
+        // Every lookup reads from disk only: this is exactly what a fresh
+        // process sees after a restart.
+        assert_eq!(last_trashed(&root).as_deref(), Some(b.id.as_str()));
+        let newest = last_trashed(&root).unwrap();
+        restore(&root, &newest).unwrap();
+        assert_eq!(last_trashed(&root).as_deref(), Some(a.id.as_str()));
+        let oldest = last_trashed(&root).unwrap();
+        restore(&root, &oldest).unwrap();
+        assert!(last_trashed(&root).is_none());
+        assert_eq!(list(&root).unwrap().len(), 2);
+        fs::remove_dir_all(root).unwrap();
+    }
+    #[test]
+    fn trash_without_a_manifest_still_restores() {
+        let root = temp();
+        let a = create(&root, "One", "Player", 2048).unwrap();
+        trash(&root, &a.id).unwrap();
+        fs::remove_file(root.join("trash").join(".manifest.json")).unwrap();
+        assert_eq!(last_trashed(&root).as_deref(), Some(a.id.as_str()));
+        restore(&root, &a.id).unwrap();
+        assert!(last_trashed(&root).is_none());
+        fs::remove_dir_all(root).unwrap();
+    }
 }
 
 #[cfg(test)]
@@ -676,37 +707,6 @@ mod loader_tests {
             })
         );
         assert!(create_for_version(&root, "Bad", "Player", 2048, "../etc", None).is_err());
-        fs::remove_dir_all(root).unwrap();
-    }
-    #[test]
-    fn trash_restore_order_survives_a_restart() {
-        let root = temp();
-        let a = create(&root, "One", "Player", 2048).unwrap();
-        let b = create(&root, "Two", "Player", 2048).unwrap();
-        assert!(last_trashed(&root).is_none());
-        trash(&root, &a.id).unwrap();
-        trash(&root, &b.id).unwrap();
-        // Every lookup reads from disk only: this is exactly what a fresh
-        // process sees after a restart.
-        assert_eq!(last_trashed(&root).as_deref(), Some(b.id.as_str()));
-        let newest = last_trashed(&root).unwrap();
-        restore(&root, &newest).unwrap();
-        assert_eq!(last_trashed(&root).as_deref(), Some(a.id.as_str()));
-        let oldest = last_trashed(&root).unwrap();
-        restore(&root, &oldest).unwrap();
-        assert!(last_trashed(&root).is_none());
-        assert_eq!(list(&root).unwrap().len(), 2);
-        fs::remove_dir_all(root).unwrap();
-    }
-    #[test]
-    fn trash_without_a_manifest_still_restores() {
-        let root = temp();
-        let a = create(&root, "One", "Player", 2048).unwrap();
-        trash(&root, &a.id).unwrap();
-        fs::remove_file(root.join("trash").join(".manifest.json")).unwrap();
-        assert_eq!(last_trashed(&root).as_deref(), Some(a.id.as_str()));
-        restore(&root, &a.id).unwrap();
-        assert!(last_trashed(&root).is_none());
         fs::remove_dir_all(root).unwrap();
     }
 }

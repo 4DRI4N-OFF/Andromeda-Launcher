@@ -118,7 +118,11 @@ fn prepare_main(
     ui.on_library_filter(|names, query| {
         let query = query.to_lowercase();
         let indices: Vec<i32> = (0..names.row_count())
-            .filter(|&i| names.row_data(i).is_some_and(|name| name.to_lowercase().contains(&query)))
+            .filter(|&i| {
+                names
+                    .row_data(i)
+                    .is_some_and(|name| name.to_lowercase().contains(&query))
+            })
             .filter_map(|i| i32::try_from(i).ok())
             .collect();
         slint::ModelRc::new(slint::VecModel::from(indices))
@@ -838,4 +842,4 @@ fn prepare_main(
         _motion_timer,
         auth_cancel,
     })
-                                               }
+}
