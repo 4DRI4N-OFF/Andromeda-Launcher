@@ -4,11 +4,13 @@ This branch adds Microsoft sign-in, protected session storage and authenticated 
 
 ## Registration and flow
 
-The owner selected Kimberlite's public client ID `e38aa735-6b06-4111-9d58-5190f3d754db`. The Azure registration was inspected live on November 10, 2026: its name is Andromeda Launcher, its audience supports personal accounts and organizational tenants, and public-client flows are enabled.
+The launcher uses the hardcoded public client ID `e38aa735-6b06-4111-9d58-5190f3d754db`. Its ownership is not yet confirmed; see [docs/CLIENT_ID.md](docs/CLIENT_ID.md). The Azure registration was inspected live on November 10, 2026: its name is Andromeda Launcher, its audience supports personal accounts and organizational tenants, and public-client flows are enabled.
 
-The current UI opens Microsoft's hosted sign-in page in an isolated WebView2 window only when **Sign in with Microsoft** is pressed. It uses authorization code + S256 PKCE, a random state checked on return, and the existing desktop redirect `https://login.microsoftonline.com/common/oauth2/nativeclient`. It requests `XboxLive.signin offline_access` from the consumers endpoint. No client secret, injected JavaScript, credential capture, external popups or Kimberlite token-cache reuse.
+The primary flow is **Device Code**, started by the **Sign in** button. It requests a code from the consumers `devicecode` endpoint, shows the user code and verification link in the account status, opens the link in the default browser, and polls until the user approves, the code expires, or the user cancels. It requests `XboxLive.signin offline_access`. The verification URL is restricted to Microsoft's device-login pages.
 
-An earlier Windows WAM probe failed with ProviderRejected (0x80070525). The owner then requested the standard Microsoft login window. The separately approved broker redirect remains registered but is not used by this WebView2 flow. No account reset was performed. Device-code support remains in the core, but is not currently exposed as a UI fallback.
+The fallback is **Sign in with embedded window (fallback)**. It opens Microsoft's hosted sign-in page in an isolated WebView2 window, uses authorization code + S256 PKCE, a random state checked on return, and the desktop redirect `https://login.microsoftonline.com/common/oauth2/nativeclient`. It requests the same scopes from the consumers endpoint. Neither flow uses a client secret, injected JavaScript, credential capture, external popups, or tokens from other applications.
+
+An earlier Windows WAM probe failed with ProviderRejected (0x80070525). The owner then requested the standard Microsoft login window. The separately approved broker redirect remains registered but is not used by this WebView2 flow. No account reset was performed. Device Code is now the main sign-in path. The WebView2 window is kept only as a fallback for users whose device-code flow fails.
 
 The code exchanges Microsoft authorization for Xbox Live, XSTS and Minecraft tokens, verifies Java entitlement and reads the Minecraft profile. Known errors do not echo raw response bodies. **Use Microsoft account for Play** refreshes and verifies the protected session and uses the Minecraft profile. It does not silently fall back to offline play. Switching between offline and Microsoft identities can change inventory/position in an existing world because UUIDs differ.
 
@@ -17,7 +19,7 @@ The code exchanges Microsoft authorization for Xbox Live, XSTS and Minecraft tok
 - Only the refresh token and profile are persisted, protected by Windows current-user DPAPI in `data/auth/session.dpapi` with app-specific entropy. Access tokens remain in memory.
 - Secret-bearing types have no Debug/Display/Serialize. Launch plans have no Debug because Minecraft launch arguments contain an access token.
 - Protected writes use a temporary file then replace the old session. Refresh checks that the returned profile matches the saved account.
-- Sign out locally removes this app's protected cache only, not Microsoft consent, browser sessions or Kimberlite data.
+- Sign out locally removes this app's protected cache only, not Microsoft consent, browser sessions or data from other applications.
 - Cancellation prevents saving the returned session. Closing the sign-in window returns control to the launcher.
 - Source logging review found no auth code, verifier, state, token, callback URL or raw auth-response logging. A pattern scan of the current application logs returned zero matches for access/refresh-token keys, auth-code/verifier keys, Bearer headers or JWT-like values. This is a bounded check, not a guarantee against every possible secret format.
 
@@ -35,6 +37,7 @@ Minecraft receives its access token as a normal Java launch argument. This does 
 
 ## Still required before merge
 
+- Device Code has not yet been tested end-to-end against a live Microsoft account. Its code path is covered by synthetic tests only (URI allowlist, polling, cancellation).
 - Owner-reported game/account success covers entering a world with Microsoft Play and remembering the session. Do not substitute owner reports for independent in-world or separate skin evidence.
 - Independently check Play with Microsoft in an isolated test world and return to ready; owner-reported skin confirmation exists; an independent in-game inspection remains optional evidence, not an owner-report gap.
 - Reopen refresh now passes the two controlled launch checks above. Longer-term expiry/revocation behavior remains covered by synthetic tests rather than a timed live expiry test.

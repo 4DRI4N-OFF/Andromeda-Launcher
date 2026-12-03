@@ -5,13 +5,16 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Rust-stable-000000?logo=rust&logoColor=white" alt="Rust stable">
   <img src="https://img.shields.io/badge/UI-Slint-6f5bd0" alt="Slint UI">
-  <img src="https://img.shields.io/badge/platform-Windows-2d2d55" alt="Windows">
-  <img src="https://img.shields.io/badge/status-in%20development-c77e3f" alt="In development">
+  <img src="https://img.shields.io/badge/platform-Windows%20x64-2d2d55" alt="Windows x64">
+  <img src="https://img.shields.io/badge/status-pre--alpha-c77e3f" alt="Pre-alpha">
+  <img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="GPL-3.0-only">
 </p>
 
 # Andromeda
 
-A Minecraft Java launcher for Windows, written in Rust with a native Slint interface. Andromeda is an [Andromeda Labs](https://github.com/4DRI4N-OFF) project and is currently in private development: no public release yet.
+A Minecraft Java launcher for **Windows x64**, written in Rust with a native Slint interface.
+
+Andromeda is an [Andromeda Labs](https://github.com/4DRI4N-OFF) project in **pre-alpha / early development**. There is no stable release yet: features are incomplete and may change between builds.
 
 ## Preview
 
@@ -21,38 +24,34 @@ A Minecraft Java launcher for Windows, written in Rust with a native Slint inter
 
 *Development build, Horizonte theme: profile creation with the one-loader-per-profile picker and the mods panel.*
 
-## What works today (main)
+## Status
 
-- Dark Library home: the instance grid adapts between two and three columns, with a filter to find instances fast.
-- Full Minecraft version catalog: every release, snapshot and old alpha/beta, with filters, offline cache and exactly one loader per instance.
-- Loaders: Vanilla, Fabric, Quilt, Forge and NeoForge, plus LegacyFabric, Babric, Ornithe and LiteLoader for old versions. Only loader builds compatible with the chosen game version can be picked.
-- Per-profile mod manager backed by Modrinth: search, verified downloads, required dependencies installed automatically, conflict checks, enable/disable per profile.
-- Theme engine: one layout with three themes (Horizonte, Alba and Cartógrafo), animated switching and a Reduce animations setting. Controls are custom-drawn, so the launcher's own theme applies regardless of the Windows theme.
-- Native splash and the approved animated logo intro; click skips it, and Reduce animations skips it entirely.
-- Isolated instances: create, deep-duplicate, and a recoverable trash whose restore survives restarts.
-- Microsoft sign-in with protected session storage; the session is refreshed on open and before playing.
-- Install or repair the game files from the UI with live progress, then play offline with a local profile, from the UI or the CLI.
-- Windows CI on every push and PR: `fmt`, `clippy -D warnings`, the test suite, a full build and a smoke-run of the packaged exe.
+**Working on `main`**
 
-*Feature behavior was validated during development; the phase documents below record exactly what was checked. The new interface and the version catalog are verified on Linux and in Windows CI; a full in-game launch with mods from this build is not verified yet. Development builds ship as pre-releases under [Releases](https://github.com/4DRI4N-OFF/Andromeda-Launcher/releases).*
+- Library home with an instance grid and a filter.
+- Full Minecraft version catalog (releases, snapshots, old alpha/beta) with offline cache. Each instance uses one loader, and only builds compatible with the chosen game version can be selected.
+- Install or repair game files from the UI with live progress, then play offline with a local profile, from the UI or the CLI.
+- Isolated instances: create, deep-duplicate, and a recoverable trash that survives restarts.
+- Theme engine with three themes (Horizonte, Alba and Cartógrafo), animated switching and a Reduce animations setting.
+- Native splash and animated logo intro. Click skips it; Reduce animations skips it entirely.
+- Windows CI on every push and PR: `fmt`, `clippy -D warnings`, the test suite, a release build and a smoke run.
 
-## In active development
+**Implemented, not fully verified**
 
-- **End-to-end game launch with mods** from the merged build, on a real Windows PC.
-- **Windows pass of the new interface**: window sizes, animations and real rendering.
+- **Microsoft sign-in with Device Code** is the main sign-in button. The embedded-window flow remains as a fallback. The end-to-end flow has not yet been tested against a live Microsoft account.
+- **Loaders:** Fabric, Quilt, Forge and NeoForge for Minecraft 1.21.11 were checked in-game on test instances. LegacyFabric, Babric, Ornithe and LiteLoader for older versions are implemented with tests but have no in-game validation yet. Details in [PHASE5.md](PHASE5.md), which is still a draft.
+- **Modrinth mod manager** per profile: search, verified downloads, required dependencies installed automatically, conflict checks, and enable/disable. A full game launch with mods from this build is not verified yet.
 
-## Under the hood
+**Not available yet**
 
-- **Microsoft sign-in security.** Authorization code + S256 PKCE against Microsoft's hosted page in an isolated WebView2 window; no client secret, no injected JavaScript, no credential capture. Only the refresh token is persisted, protected with Windows current-user DPAPI plus app-specific entropy. Access tokens stay in memory, secret-bearing types have no `Debug`/`Serialize`, and logs are scanned for token-shaped values. Details and limits in [PHASE4.md](PHASE4.md).
-- **The intro is data, not a video player.** 181 lossless QOI frames decoded straight into Slint's RGBA buffer, timed by elapsed time so a busy machine does not stretch it. Details in [INTRO.md](INTRO.md).
-- **Instance isolation.** Each instance keeps its own game directory; duplicating is a deep copy, and trashing moves instead of deleting, so a mistake is recoverable. See [PHASE3.md](PHASE3.md).
-- **Compatibility is verified, not assumed.** Every instance creation re-checks the chosen Minecraft version and loader build against the live catalogs before anything is written, and a pick that stops being valid asks for a new one instead of being silently substituted.
-- **Translation-ready.** All UI strings go through Slint's `@tr()`, so catalogs can be added without touching layout. English is the only supplied locale today.
-- **Visual proofs in CI.** A manual workflow renders screens offscreen on a Windows runner and uploads the captures as artifacts, so layout changes can be reviewed without a local run.
+- Platforms other than Windows x64.
+- CurseForge, `.mrpack` modpack import, profile import/export, skins and resource packs.
+- Auto-update.
+- Translations. Some UI strings go through `@tr()`; the rest are still hardcoded English.
 
 ## Building from source
 
-Requires Windows and a stable Rust toolchain.
+Requires Windows x64 and a stable Rust toolchain.
 
 ```powershell
 cargo fmt --all -- --check
@@ -65,13 +64,25 @@ UI: `target/debug/andromeda.exe`. Downloader: `target/debug/andromeda-download.e
 
 Debug builds keep runtime data in the source workspace's `data` folder (including protected auth session data under `data/auth`); release builds use the per-user platform folder (`%APPDATA%\Andromeda` on Windows). Set `ANDROMEDA_DATA_DIR` to override that location in any build. Do not commit downloaded game assets, Java binaries, settings, logs or auth/session data.
 
+## Under the hood
+
+- **Microsoft sign-in security.** Device Code is the primary flow; the fallback uses authorization code + S256 PKCE against Microsoft's hosted page in an isolated WebView2 window. No client secret, no injected JavaScript, no credential capture. Only the refresh token is persisted, protected with Windows current-user DPAPI plus app-specific entropy. Access tokens stay in memory, secret-bearing types have no `Debug`/`Serialize`, and logs are scanned for token-shaped values. Details and limits in [PHASE4.md](PHASE4.md).
+- **The intro is data, not a video player.** 181 lossless QOI frames decoded straight into Slint's RGBA buffer, timed by elapsed time so a busy machine does not stretch it. Details in [INTRO.md](INTRO.md).
+- **Instance isolation.** Each instance keeps its own game directory; duplicating is a deep copy, and trashing moves instead of deleting, so a mistake is recoverable. See [PHASE3.md](docs/archive/PHASE3.md).
+- **Compatibility checks.** Every instance creation re-checks the chosen Minecraft version and loader build against the live catalogs before anything is written. A pick that is no longer valid asks for a new one instead of being silently substituted.
+- **Translation groundwork.** Part of the UI uses Slint's `@tr()`, so catalogs can be added later without touching layout. Converting the remaining strings is still pending.
+- **Visual proofs in CI.** A manual workflow renders screens offscreen on a Windows runner and uploads the captures as artifacts, so layout changes can be reviewed without a local run.
+
 ## Documentation
 
-- [PHASE1.md](PHASE1.md): vanilla download and install
-- [PHASE2.md](PHASE2.md): offline play
-- [PHASE3.md](PHASE3.md): isolated instances and trash
+- [docs/archive/PHASE1.md](docs/archive/PHASE1.md): vanilla download and install (historical)
+- [docs/archive/PHASE2.md](docs/archive/PHASE2.md): offline play (historical)
+- [docs/archive/PHASE3.md](docs/archive/PHASE3.md): isolated instances and trash (historical)
 - [PHASE4.md](PHASE4.md): Microsoft sign-in and session safety
+- [PHASE5.md](PHASE5.md): four-loader checkpoint (draft)
 - [INTRO.md](INTRO.md): logo intro pipeline
+
+Pre-release builds are published under [Releases](https://github.com/4DRI4N-OFF/Andromeda-Launcher/releases).
 
 ## Language and contributions
 
@@ -81,4 +92,8 @@ Every change lands through its own branch and pull request, merges once it is re
 
 ## Disclaimer
 
-Not an official Minecraft product. Not affiliated with Mojang or Microsoft. Downloading game files does not grant a Minecraft license. Project licensing is not yet decided.
+Not an official Minecraft product. Not affiliated with Mojang or Microsoft. Downloading game files does not grant a Minecraft license.
+
+## License
+
+Andromeda Launcher is licensed under the GNU General Public License v3.0 only (GPL-3.0-only). See [LICENSE](LICENSE). The user interface is built with Slint, used under its GPL-3.0-only option. Bundled fonts are under the SIL Open Font License and Tabler icons under the MIT License; their notices are in `app/ui/fonts` and `app/ui/tabler`.

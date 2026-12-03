@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: 'Branch, tag or commit containing the proof examples (they live outside main)'
+        description: 'Branch, tag or commit containing the proof examples (default: main)'
         required: true
-        default: feat/version-catalog
+        default: main
 
 permissions:
   contents: read

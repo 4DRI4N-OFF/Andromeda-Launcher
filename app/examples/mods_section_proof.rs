@@ -192,7 +192,7 @@ fn main() -> Result<(), slint::PlatformError> {
         ui.set_mod_index(-1);
         ui.set_mod_status(SharedString::from("8 mods · 6 enabled"));
         ui.set_instance_names(ModelRc::new(VecModel::from(vec![
-            SharedString::from("Default profile (phase 2)"),
+            SharedString::from("Default profile"),
             SharedString::from("ProofMain"),
         ])));
         ui.set_instance_index(1);

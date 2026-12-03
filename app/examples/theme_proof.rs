@@ -60,12 +60,12 @@ fn main() -> Result<(), slint::PlatformError> {
     ui.window().set_size(slint::PhysicalSize::new(1600, 900));
     ui.set_theme_choices(theme_ui::choices(&andromeda_core::themes::builtins()));
     ui.set_instance_names(slint::ModelRc::new(slint::VecModel::from(vec![
-        "Default profile (phase 2)".into(),
+        "Default profile".into(),
         "Loader test [Fabric]".into(),
         "Local test [Quilt]".into(),
     ])));
     ui.set_theme_status(
-        "Custom packs: data/themes/*.json. Validated locally. No seasonal overlays in this phase."
+        "Custom packs: data/themes/*.json. Validated locally."
             .into(),
     );
     ui.set_reduce_animations(true);

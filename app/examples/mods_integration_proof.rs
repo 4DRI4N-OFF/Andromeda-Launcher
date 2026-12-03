@@ -151,7 +151,7 @@ fn main() -> Result<(), slint::PlatformError> {
     .unwrap();
     let instances = Arc::new(Mutex::new(andromeda_core::instances::list(&root).unwrap()));
     ui.set_instance_names(ModelRc::new(VecModel::from(vec![
-        SharedString::from("Default profile (phase 2)"),
+        SharedString::from("Default profile"),
         SharedString::from("Another"),
         SharedString::from("Proof"),
     ])));

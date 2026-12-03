@@ -18,7 +18,7 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         return Ok(());
     }
     println!(
-        "Starting local profile {}. Online account authentication is not available in phase 2.",
+        "Starting local profile {}.",
         args[1]
     );
     let status = plan.spawn()?.wait()?;

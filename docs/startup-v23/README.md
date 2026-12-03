@@ -21,4 +21,4 @@ node state.cjs
 
 The original `verify-train.py` additionally expects the earlier `../intro-v17/states.json` comparison fixture. That earlier fixture is not part of this official archive. The standalone native parity fixture is retained in `app/src/startup_v23_parity.rs`.
 
-See `STARTUP_PLAN.md` for native implementation, proof commands and outstanding desktop checks.
+See `docs/archive/STARTUP_PLAN.md` for native implementation, proof commands and outstanding desktop checks.

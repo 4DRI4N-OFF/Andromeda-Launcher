@@ -1,6 +1,6 @@
 # Theme engine - phase 1
 
-Private development phase. Do not merge without Adrián's OK.
+Pre-alpha development phase. Do not merge without Adrián's OK.
 
 ## Included
 

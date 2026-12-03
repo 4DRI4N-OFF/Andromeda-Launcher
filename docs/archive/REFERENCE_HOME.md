@@ -1,6 +1,6 @@
 # Home reference checkpoint
 
-Branch: feat/reference-home. Base: feat/reference-shell at24c070c. Private draft PR, no merge or release. Stop for review before Instances, Mods, Settings redesign or any other next visual phase.
+Branch: feat/reference-home. Base: feat/reference-shell at24c070c. Pre-alpha draft PR, no merge or release. Stop for review before Instances, Mods, Settings redesign or any other next visual phase.
 
 ## Included
 

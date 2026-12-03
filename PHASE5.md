@@ -1,6 +1,6 @@
 # Phase 5: four-loader checkpoint
 
-Private development branch and draft PR. Phases 2-4 are integrated into main. Phase 5 has no merge, release or public-repository approval.
+Pre-alpha draft PR. Phases 2-4 are integrated into main. Phase 5 has no merge or stable-release approval.
 
 ## Implemented
 

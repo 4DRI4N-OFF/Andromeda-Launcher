@@ -6,6 +6,7 @@
 #[used]
 static TABLER_LICENSE: &[u8] = include_bytes!("../ui/tabler/LICENSE");
 
+mod device_login;
 mod mods_wire;
 mod motion_ui;
 mod native_login;
@@ -40,7 +41,7 @@ fn refresh_instances(
     shared: &std::sync::Arc<std::sync::Mutex<Vec<andromeda_core::instances::Instance>>>,
     items: Vec<andromeda_core::instances::Instance>,
 ) {
-    let mut labels: Vec<slint::SharedString> = vec!["Default profile (phase 2)".into()];
+    let mut labels: Vec<slint::SharedString> = vec!["Default profile".into()];
     labels.extend(items.iter().map(|i| {
         format!(
             "{} [{}]",
@@ -137,7 +138,7 @@ fn prepare_main(
         tracing::warn!("Theme rejected: {error}");
     }
     ui.set_theme_status(if errors.is_empty() {
-        "Custom packs: place validated JSON files in data/themes, then restart. Seasonal overlays are not enabled in this phase.".into()
+        "Custom packs: place validated JSON files in data/themes, then restart.".into()
     } else { format!("{} invalid theme pack(s) skipped. See the launcher log.", errors.len()).into() });
     ui.set_theme_choices(theme_ui::choices(&packs));
     let packs = Rc::new(packs);
@@ -209,19 +210,30 @@ fn prepare_main(
             }
             return;
         }
-        if action != "signin" {
+        // "signin" is the device-code flow (primary); "signin_browser" is the WebView2 fallback.
+        if action != "signin" && action != "signin_browser" {
             return;
         }
+        let device_code = action == "signin";
         auth_cancel_action.store(false, std::sync::atomic::Ordering::Relaxed);
         ui.set_auth_busy(true);
-        ui.set_account_status("Opening the Microsoft sign-in window...".into());
+        let starting = if device_code {
+            "Requesting a Microsoft sign-in code..."
+        } else {
+            "Opening the embedded Microsoft sign-in window..."
+        };
+        ui.set_account_status(starting.into());
         let weak = auth_weak.clone();
         let path = auth_path.clone();
         let cancel = auth_cancel_action.clone();
         std::thread::spawn(move || {
             let result = (|| -> Result<String, andromeda_core::auth::AuthError> {
                 tracing::info!("Sign-in worker entered");
-                let session = native_login::sign_in(&cancel)?;
+                let session = if device_code {
+                    device_login::sign_in(&weak, &cancel)?
+                } else {
+                    native_login::sign_in(&cancel)?
+                };
                 if cancel.load(std::sync::atomic::Ordering::Relaxed) {
                     return Err(andromeda_core::auth::AuthError::Cancelled);
                 }
@@ -258,11 +270,13 @@ fn prepare_main(
                 let http = andromeda_core::auth::Http::new()?;
                 andromeda_core::session_store::refresh(&path, &http)
             })();
-            if cancel.load(std::sync::atomic::Ordering::Relaxed) {
-                return;
-            }
+            let cancelled = cancel.load(std::sync::atomic::Ordering::Relaxed);
             let _ = weak.upgrade_in_event_loop(move |ui| {
                 ui.set_auth_busy(false);
+                if cancelled {
+                    ui.set_account_status("Session restore cancelled.".into());
+                    return;
+                }
                 match result {
                     Ok(session) => {
                         ui.set_use_microsoft(true);

@@ -305,10 +305,10 @@ component HomeCard inherits Rectangle {
     Text { x: 28px * root.scale; y: 144px * root.scale; width: parent.width - 56px * root.scale; text: root.detail; overflow: elide; font-family: ThemePalette.body-font; font-size: 12px * root.scale; color: ThemePalette.muted; }
     Text { visible: root.height >= 450px * root.scale; x: 28px * root.scale; y: 182px * root.scale; text: "THIS WEEK"; font-family: ThemePalette.body-font; font-size: 10px * root.scale; font-weight: 700; letter-spacing: 2px; color: ThemePalette.muted.with-alpha(0.65); }
     Rectangle { visible: root.height >= 450px * root.scale; x: 28px * root.scale; y: 210px * root.scale; width: parent.width - 56px * root.scale; height: 66px * root.scale;
-        Text { width: 100%; height: 100%; text: "Activity not recorded"; vertical-alignment: center; font-family: ThemePalette.body-font; font-size: 12px * root.scale; color: ThemePalette.muted.with-alpha(0.55); }
+        Text { width: 100%; height: 100%; text: @tr("No recent activity"); vertical-alignment: center; font-family: ThemePalette.body-font; font-size: 12px * root.scale; color: ThemePalette.muted.with-alpha(0.55); }
     }
-    Text { x: 28px * root.scale; y: parent.height - 148px * root.scale; text: "Play time not recorded"; font-family: ThemePalette.body-font; font-size: 14px * root.scale; color: ThemePalette.text-color; }
-    Text { x: 28px * root.scale; y: parent.height - 122px * root.scale; text: "Last session: not recorded"; font-family: ThemePalette.body-font; font-size: 13px * root.scale; color: ThemePalette.muted; }
+    Text { x: 28px * root.scale; y: parent.height - 148px * root.scale; text: @tr("No play time yet"); font-family: ThemePalette.body-font; font-size: 14px * root.scale; color: ThemePalette.text-color; }
+    Text { x: 28px * root.scale; y: parent.height - 122px * root.scale; text: @tr("No sessions yet"); font-family: ThemePalette.body-font; font-size: 13px * root.scale; color: ThemePalette.muted; }
     TouchArea { mouse-cursor: pointer; clicked => { root.select(); } }
     if root.selected : Rectangle {
         x: 28px * root.scale; y: parent.height - 84px * root.scale; width: parent.width - 56px * root.scale; height: 58px * root.scale;
@@ -397,7 +397,7 @@ export component MainWindow inherits Window {
     in property <image> intro-frame;
     in property <[string]> profile-titles;
     in property <[string]> profile-details;
-    in property <[string]> instance-names: ["Default profile (phase 2)"];
+    in property <[string]> instance-names: [@tr("Default profile")];
     in-out property <int> instance-index: 0;
     in-out property <string> instance-name: "New instance";
     in property <[string]> version-choices: [];
@@ -709,7 +709,7 @@ export component MainWindow inherits Window {
                             }
                             Rectangle { vertical-stretch: 1; }
 
-                            Text { text: "ANDROMEDA / VISUAL CHECKPOINT"; font-family: ThemePalette.body-font; font-size: 10px; color: ThemePalette.muted; }
+                            Text { text: @tr("ANDROMEDA"); font-family: ThemePalette.body-font; font-size: 10px; color: ThemePalette.muted; }
                         }
                     }
                     GlassPanel {
@@ -823,6 +823,7 @@ export component MainWindow inherits Window {
                                         AppButton { horizontal-stretch: 1; label: "Cancel sign-in"; enabled: root.auth-busy; clicked => { root.account-action("cancel"); } }
                                         AppButton { horizontal-stretch: 1; label: "Sign out"; enabled: !root.busy; clicked => { root.account-action("signout"); } }
                                     }
+                                    AppButton { label: "Sign in with embedded window (fallback)"; enabled: !root.busy; clicked => { root.account-action("signin_browser"); } }
                                     AppSwitch { label: "Use Microsoft for Play"; checked <=> root.use-microsoft; enabled: !root.busy; }
                                     Rectangle { height: 1px; background: ThemePalette.border; }
                                     Text { text: "OFFLINE PLAYER"; font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
