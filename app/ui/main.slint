@@ -303,7 +303,7 @@ component HomeCard inherits Rectangle {
     }
     Text { x: 28px * root.scale; y: 112px * root.scale; width: parent.width - 56px * root.scale; text: root.title; overflow: elide; font-family: ThemePalette.display-font; font-size: 22px * root.scale; font-weight: 800; color: ThemePalette.text-color; }
     Text { x: 28px * root.scale; y: 144px * root.scale; width: parent.width - 56px * root.scale; text: root.detail; overflow: elide; font-family: ThemePalette.body-font; font-size: 12px * root.scale; color: ThemePalette.muted; }
-    Text { visible: root.height >= 450px * root.scale; x: 28px * root.scale; y: 182px * root.scale; text: "THIS WEEK"; font-family: ThemePalette.body-font; font-size: 10px * root.scale; font-weight: 700; letter-spacing: 2px; color: ThemePalette.muted.with-alpha(0.65); }
+    Text { visible: root.height >= 450px * root.scale; x: 28px * root.scale; y: 182px * root.scale; text: @tr("THIS WEEK"); font-family: ThemePalette.body-font; font-size: 10px * root.scale; font-weight: 700; letter-spacing: 2px; color: ThemePalette.muted.with-alpha(0.65); }
     Rectangle { visible: root.height >= 450px * root.scale; x: 28px * root.scale; y: 210px * root.scale; width: parent.width - 56px * root.scale; height: 66px * root.scale;
         Text { width: 100%; height: 100%; text: @tr("No recent activity"); vertical-alignment: center; font-family: ThemePalette.body-font; font-size: 12px * root.scale; color: ThemePalette.muted.with-alpha(0.55); }
     }
@@ -315,7 +315,7 @@ component HomeCard inherits Rectangle {
         border-radius: 17px * root.scale; background: ThemePalette.accent;
         Image { width: 100%; height: 100%; image-fit: fill; source: ThemePalette.background-style == "dawn" ? @image-url("shell/play-alba.svg") : ThemePalette.background-style == "constellation" ? @image-url("shell/play-cartografo.svg") : @image-url("shell/play-horizonte.svg"); }
         press := SpringValue { target: hit.pressed && !root.busy ? 1 : 0; }
-        Text { x: (root.busy ? 0px : 12px * root.scale) + press.value * 2px; width: parent.width; height: parent.height; horizontal-alignment: center; vertical-alignment: center; text: root.busy ? "WORKING..." : "PLAY"; font-family: ThemePalette.body-font; font-size: 17px * root.scale; font-weight: 800; letter-spacing: 3px; color: ThemePalette.on-accent; }
+        Text { x: (root.busy ? 0px : 12px * root.scale) + press.value * 2px; width: parent.width; height: parent.height; horizontal-alignment: center; vertical-alignment: center; text: root.busy ? @tr("WORKING...") : @tr("PLAY"); font-family: ThemePalette.body-font; font-size: 17px * root.scale; font-weight: 800; letter-spacing: 3px; color: ThemePalette.on-accent; }
         Image { visible: !root.busy; x: parent.width / 2 - 57px * root.scale + press.value * 2px; y: (parent.height - self.height) / 2; width: 18px * root.scale; height: self.width; source: @image-url("tabler/player-play.svg"); colorize: ThemePalette.on-accent; }
         hit := TouchArea { mouse-cursor: root.busy ? default : pointer; clicked => { if !root.busy { root.play(); } } }
     }
@@ -324,7 +324,7 @@ component HomeCard inherits Rectangle {
         Rectangle { x: 0px; y: 0px; width: 42px * root.scale; height: self.width; border-radius: self.width / 2; border-width: 1px; border-color: ThemePalette.border; background: ThemePalette.panel-light;
             Image { x: 14px * root.scale; y: 14px * root.scale; width: 14px * root.scale; height: 14px * root.scale; source: @image-url("tabler/player-play.svg"); colorize: ThemePalette.muted; }
         }
-        Text { x: 52px * root.scale; height: parent.height; vertical-alignment: center; text: "Play"; font-family: ThemePalette.body-font; font-size: 14px * root.scale; color: ThemePalette.muted; }
+        Text { x: 52px * root.scale; height: parent.height; vertical-alignment: center; text: @tr("Play"); font-family: ThemePalette.body-font; font-size: 14px * root.scale; color: ThemePalette.muted; }
         TouchArea { mouse-cursor: root.busy ? default : pointer; clicked => { if !root.busy { root.select(); root.play(); } } }
     }
 }
@@ -368,7 +368,7 @@ component ThemeRow inherits Rectangle {
         }
         Text { x: 66px; y: 12px; width: parent.width - 146px; text: root.choice.name; font-family: root.choice.display-font; font-size: 15px; font-weight: 700; color: ThemePalette.text-color; overflow: elide; }
         Text { x: 66px; y: 38px; width: parent.width - 82px; text: root.choice.description; font-family: ThemePalette.body-font; font-size: 11px; color: ThemePalette.muted; wrap: word-wrap; }
-        Text { x: parent.width - 72px; y: 15px; width: 60px; text: root.selected ? "APPLIED" : "APPLY"; horizontal-alignment: right; font-family: ThemePalette.body-font; font-size: 9px; font-weight: 700; color: root.selected ? ThemePalette.accent : ThemePalette.muted; }
+        Text { x: parent.width - 72px; y: 15px; width: 60px; text: root.selected ? @tr("APPLIED") : @tr("APPLY"); horizontal-alignment: right; font-family: ThemePalette.body-font; font-size: 9px; font-weight: 700; color: root.selected ? ThemePalette.accent : ThemePalette.muted; }
     }
     hit := TouchArea { mouse-cursor: pointer; clicked => { root.clicked(); } }
 }
@@ -399,7 +399,7 @@ export component MainWindow inherits Window {
     in property <[string]> profile-details;
     in property <[string]> instance-names: [@tr("Default profile")];
     in-out property <int> instance-index: 0;
-    in-out property <string> instance-name: "New instance";
+    in-out property <string> instance-name: @tr("New instance");
     in property <[string]> version-choices: [];
     in-out property <int> version-filter: 0;
     in-out property <int> version-index: 0;
@@ -432,13 +432,13 @@ export component MainWindow inherits Window {
     callback manage-instance(string, string);
     in-out property <bool> auth-busy: false;
     in-out property <bool> use-microsoft: false;
-    in-out property <string> account-status: "Not signed in. Local offline profiles are still available.";
+    in-out property <string> account-status: @tr("Not signed in. Local offline profiles are still available.");
     callback account-action(string);
     callback settings-changed();
     callback launch-offline(string);
     in-out property <string> local-name: "Player";
     in-out property <bool> launch-busy: false;
-    in-out property <string> launch-status: "Choose a profile, then Play. Installed files are verified before launch.";
+    in-out property <string> launch-status: @tr("Choose a profile, then Play. Installed files are verified before launch.");
 
     // Two screens: Play (default) and settings. The account, creation and
     // appearance controls live on the second one, which is what keeps Play calm.
@@ -499,7 +499,7 @@ export component MainWindow inherits Window {
 
             Rectangle { x: parent.width - self.width; y: 5px * root.design-scale; width: (root.width < 1100px ? 120px : 138px) * root.design-scale; height: 69px * root.design-scale; border-radius: 35px * root.design-scale; border-width: 1px; border-color: ThemePalette.border; background: ThemePalette.panel;
                 Image { x: 17px * root.design-scale; y: 24px * root.design-scale; width: 24px * root.design-scale; height: 24px * root.design-scale; source: @image-url("tabler/user-circle.svg"); colorize: ThemePalette.accent; }
-                Text { x: 52px * root.design-scale; width: parent.width - 62px * root.design-scale; height: parent.height; text: root.use-microsoft ? "Microsoft" : root.local-name; overflow: elide; vertical-alignment: center; font-family: ThemePalette.body-font; font-size: 14px * root.design-scale; font-weight: 600; color: ThemePalette.text-color; }
+                Text { x: 52px * root.design-scale; width: parent.width - 62px * root.design-scale; height: parent.height; text: root.use-microsoft ? @tr("Microsoft") : root.local-name; overflow: elide; vertical-alignment: center; font-family: ThemePalette.body-font; font-size: 14px * root.design-scale; font-weight: 600; color: ThemePalette.text-color; }
                 TouchArea { mouse-cursor: pointer; clicked => { root.active-tab = 4; } }
             }
             Rectangle {
@@ -524,7 +524,7 @@ export component MainWindow inherits Window {
                     TouchArea { mouse-cursor: pointer; clicked => { root.active-tab = i; if i == 3 { root.settings-section = 2; } } }
                 }
             }
-            Text { y: 92px * root.design-scale; width: parent.width; text: root.active-tab == 0 ? "PLAY" : root.active-tab == 1 ? "INSTANCES" : root.active-tab == 2 ? "MODS" : root.active-tab == 3 ? "SETTINGS" : "ACCOUNT";
+            Text { y: 92px * root.design-scale; width: parent.width; text: root.active-tab == 0 ? @tr("PLAY") : root.active-tab == 1 ? @tr("INSTANCES") : root.active-tab == 2 ? @tr("MODS") : root.active-tab == 3 ? @tr("SETTINGS") : @tr("ACCOUNT");
                 horizontal-alignment: center; font-family: "Inter"; font-size: 11px * root.design-scale; font-weight: 700; letter-spacing: 5px * root.design-scale; color: ThemePalette.muted;
             }
         }
@@ -679,12 +679,12 @@ export component MainWindow inherits Window {
             x: 36px; y: 160px; width: parent.width - 72px; height: parent.height - 196px;
             HorizontalLayout { width: 100%; height: 100%; spacing: 24px;
                 GlassPanel { width: root.shell-left;
-                    Text { x: 28px; y: 28px; text: "MODS"; font-size: 11px; letter-spacing: 2px; font-family: ThemePalette.value-font; color: ThemePalette.muted; }
+                    Text { x: 28px; y: 28px; text: @tr("MODS"); font-size: 11px; letter-spacing: 2px; font-family: ThemePalette.value-font; color: ThemePalette.muted; }
                 }
                 GlassPanel { horizontal-stretch: 1;
                     VerticalLayout { padding: 40px; alignment: start; spacing: 20px;
-                        Text { text: "Mods"; font-family: ThemePalette.display-font; font-size: 42px; color: ThemePalette.text-color; }
-                        Text { text: "Mods are managed per profile. Select a profile with a mod loader in Play, then open Settings / Profiles to search, install, update or remove its mods."; wrap: word-wrap; font-family: ThemePalette.body-font; font-size: 14px; color: ThemePalette.muted; }
+                        Text { text: @tr("Mods"); font-family: ThemePalette.display-font; font-size: 42px; color: ThemePalette.text-color; }
+                        Text { text: @tr("Mods are managed per profile. Select a profile with a mod loader in Play, then open Settings / Profiles to search, install, update or remove its mods."); wrap: word-wrap; font-family: ThemePalette.body-font; font-size: 14px; color: ThemePalette.muted; }
                     }
                 }
             }
@@ -699,10 +699,10 @@ export component MainWindow inherits Window {
                     GlassPanel {
                         width: root.shell-left;
                         VerticalLayout { padding: 24px; spacing: 8px;
-                            Text { text: root.active-tab == 4 ? "ACCOUNT" : "SETTINGS"; font-family: ThemePalette.value-font; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: ThemePalette.muted; }
-                            for title[i] in ["Profiles", "Account & player", "Appearance"] : SectionRow {
+                            Text { text: root.active-tab == 4 ? @tr("ACCOUNT") : @tr("SETTINGS"); font-family: ThemePalette.value-font; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: ThemePalette.muted; }
+                            for title[i] in [@tr("Profiles"), @tr("Account & player"), @tr("Appearance")] : SectionRow {
                                 label: title;
-                                value: i == 0 ? root.current-profile : i == 1 ? (root.use-microsoft ? "Microsoft for Play" : "Offline / " + root.local-name) : root.selected-theme + (root.reduce-animations ? " / reduced motion" : " / animated");
+                                value: i == 0 ? root.current-profile : i == 1 ? (root.use-microsoft ? @tr("Microsoft for Play") : @tr("Offline / ") + root.local-name) : root.selected-theme + (root.reduce-animations ? @tr(" / reduced motion") : @tr(" / animated"));
                                 selected: root.settings-section == i;
                                 entered: root.entry(i);
                                 clicked => { root.settings-section = i; root.appearance-open = i == 2; }
@@ -716,16 +716,16 @@ export component MainWindow inherits Window {
                         horizontal-stretch: 1;
                         ScrollView { x: root.width < 1100px ? 22px : 44px; y: root.width < 1100px ? 22px : 40px; width: parent.width - (root.width < 1100px ? 44px : 88px); height: parent.height - (root.width < 1100px ? 44px : 80px);
                             VerticalLayout { spacing: 24px; alignment: start; padding-right: 12px;
-                                Text { text: "SETTINGS / " + (root.settings-section == 0 ? "PROFILES" : root.settings-section == 1 ? "PLAYER" : "APPEARANCE"); font-family: ThemePalette.value-font; font-size: 11px; letter-spacing: 3px; color: ThemePalette.accent; }
-                                Text { text: root.settings-section == 0 ? "Profiles" : root.settings-section == 1 ? "Account & player" : "Appearance"; font-family: ThemePalette.display-font; opacity: ThemePalette.display-opacity; font-size: root.width < 1000px ? 28px : 48px; font-weight: 800; color: ThemePalette.text-color; }
-                                Text { text: root.settings-section == 0 ? "Create a profile or manage the one selected in Play. Each profile keeps its own game files." : root.settings-section == 1 ? "Choose your Play identity. Microsoft sign-in and the offline player name belong together here." : "Choose a theme and how much motion you want. The same layout and settings work across all themes."; wrap: word-wrap; font-family: ThemePalette.body-font; font-size: 12px; color: ThemePalette.muted; }
+                                Text { text: @tr("SETTINGS / ") + (root.settings-section == 0 ? @tr("PROFILES") : root.settings-section == 1 ? @tr("PLAYER") : @tr("APPEARANCE")); font-family: ThemePalette.value-font; font-size: 11px; letter-spacing: 3px; color: ThemePalette.accent; }
+                                Text { text: root.settings-section == 0 ? @tr("Profiles") : root.settings-section == 1 ? @tr("Account & player") : @tr("Appearance"); font-family: ThemePalette.display-font; opacity: ThemePalette.display-opacity; font-size: root.width < 1000px ? 28px : 48px; font-weight: 800; color: ThemePalette.text-color; }
+                                Text { text: root.settings-section == 0 ? @tr("Create a profile or manage the one selected in Play. Each profile keeps its own game files.") : root.settings-section == 1 ? @tr("Choose your Play identity. Microsoft sign-in and the offline player name belong together here.") : @tr("Choose a theme and how much motion you want. The same layout and settings work across all themes."); wrap: word-wrap; font-family: ThemePalette.body-font; font-size: 12px; color: ThemePalette.muted; }
                                 if root.settings-section == 0 : VerticalLayout {
                                     vertical-stretch: 0; alignment: start; spacing: 12px;
-                                    Text { text: "NEW PROFILE / COPY NAME"; font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
-                                    AppField { text <=> root.instance-name; placeholder: "Profile name"; enabled: !root.busy; }
-                                    Text { text: "GAME VERSION"; font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
+                                    Text { text: @tr("NEW PROFILE / COPY NAME"); font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
+                                    AppField { text <=> root.instance-name; placeholder: @tr("Profile name"); enabled: !root.busy; }
+                                    Text { text: @tr("GAME VERSION"); font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
                                     HorizontalLayout { spacing: 6px;
-                                        for f[i] in ["Stable", "Snapshots", "Old", "All"] : AppButton {
+                                        for f[i] in [@tr("Stable"), @tr("Snapshots"), @tr("Old"), @tr("All")] : AppButton {
                                             horizontal-stretch: 1; label: f; small: true; primary: root.version-filter == i; enabled: !root.busy;
                                             clicked => { root.version-filter = i; root.version-index = 0; root.version-refresh(i); }
                                         }
@@ -737,11 +737,11 @@ export component MainWindow inherits Window {
                                                     label: v; value: ""; selected: root.version-index == i; entered: 1;
                                                     clicked => { root.version-index = i; root.version-picked(i); }
                                                 }
-                                                if root.version-choices.length == 0 : Text { text: "Loading versions..."; font-family: ThemePalette.body-font; font-size: 12px; color: ThemePalette.muted; }
+                                                if root.version-choices.length == 0 : Text { text: @tr("Loading versions..."); font-family: ThemePalette.body-font; font-size: 12px; color: ThemePalette.muted; }
                                             }
                                         }
                                     }
-                                    Text { text: "LOADER (ONE PER PROFILE)"; font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
+                                    Text { text: @tr("LOADER (ONE PER PROFILE)"); font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
                                     HorizontalLayout { spacing: 6px;
                                         for loader[i] in ["Vanilla", "Fabric", "Quilt", "Forge", "NeoForge", "LegacyFabric", "Babric", "Ornithe", "LiteLoader"] : AppButton {
                                             horizontal-stretch: 1; label: loader; small: true; primary: root.loader-index == i; enabled: !root.busy && (i == 0 || root.loader-available[i]);
@@ -749,7 +749,7 @@ export component MainWindow inherits Window {
                                         }
                                     }
                                     if root.loader-index != 0 : VerticalLayout { spacing: 4px; alignment: start;
-                                        Text { text: "LOADER BUILD"; font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
+                                        Text { text: @tr("LOADER BUILD"); font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
                                         Rectangle { height: 120px; border-radius: 8px; background: ThemePalette.field; border-width: 1px; border-color: ThemePalette.border; clip: true;
                                             ScrollView { x: 4px; y: 4px; width: parent.width - 8px; height: parent.height - 8px;
                                                 VerticalLayout { spacing: 2px; alignment: start;
@@ -757,25 +757,25 @@ export component MainWindow inherits Window {
                                                         label: b; value: ""; selected: root.loader-version-index == i; entered: 1;
                                                         clicked => { root.loader-version-index = i; }
                                                     }
-                                                    if root.loader-version-choices.length == 0 : Text { text: root.busy ? "Loading builds..." : "No builds published for this version."; font-family: ThemePalette.body-font; font-size: 12px; color: ThemePalette.muted; }
+                                                    if root.loader-version-choices.length == 0 : Text { text: root.busy ? @tr("Loading builds...") : @tr("No builds published for this version."); font-family: ThemePalette.body-font; font-size: 12px; color: ThemePalette.muted; }
                                                 }
                                             }
                                         }
                                     }
-                                    AppButton { label: "Create profile"; primary: true; enabled: !root.busy && root.version-choices.length > 0 && (root.loader-index == 0 || root.loader-version-choices.length > 0); clicked => { root.manage-instance("createsel", root.instance-name); } }
+                                    AppButton { label: @tr("Create profile"); primary: true; enabled: !root.busy && root.version-choices.length > 0 && (root.loader-index == 0 || root.loader-version-choices.length > 0); clicked => { root.manage-instance("createsel", root.instance-name); } }
                                     Rectangle { height: 1px; background: ThemePalette.border; }
-                                    Text { text: "SELECTED IN PLAY"; font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
+                                    Text { text: @tr("SELECTED IN PLAY"); font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
                                     Text { text: root.current-profile; wrap: word-wrap; font-family: ThemePalette.body-font; font-size: 14px; font-weight: 600; color: ThemePalette.text-color; }
-                                    Text { text: "Duplicate uses the name above. Trash is reversible. The default profile cannot be duplicated or trashed here."; wrap: word-wrap; font-family: ThemePalette.body-font; font-size: 11px; color: ThemePalette.muted; }
+                                    Text { text: @tr("Duplicate uses the name above. Trash is reversible. The default profile cannot be duplicated or trashed here."); wrap: word-wrap; font-family: ThemePalette.body-font; font-size: 11px; color: ThemePalette.muted; }
                                     HorizontalLayout { spacing: 6px;
-                                        AppButton { horizontal-stretch: 1; label: "Duplicate"; small: true; enabled: !root.busy && root.instance-index > 0; clicked => { root.manage-instance("duplicate", root.instance-name); } }
-                                        AppButton { horizontal-stretch: 1; label: root.trash-armed ? "Confirm trash" : "Move to trash"; small: true; danger: true; enabled: !root.busy && root.instance-index > 0; clicked => { root.manage-instance("trash", ""); } }
-                                        AppButton { horizontal-stretch: 1; label: "Undo trash"; small: true; enabled: !root.busy && root.can-restore; clicked => { root.manage-instance("restore", ""); } }
+                                        AppButton { horizontal-stretch: 1; label: @tr("Duplicate"); small: true; enabled: !root.busy && root.instance-index > 0; clicked => { root.manage-instance("duplicate", root.instance-name); } }
+                                        AppButton { horizontal-stretch: 1; label: root.trash-armed ? @tr("Confirm trash") : @tr("Move to trash"); small: true; danger: true; enabled: !root.busy && root.instance-index > 0; clicked => { root.manage-instance("trash", ""); } }
+                                        AppButton { horizontal-stretch: 1; label: @tr("Undo trash"); small: true; enabled: !root.busy && root.can-restore; clicked => { root.manage-instance("restore", ""); } }
                                     }
 // --- Anchor 2: UI block, insert after the Duplicate/Trash row ---
     Rectangle { height: 1px; background: ThemePalette.border; }
-    Text { text: "MODS (SELECTED IN PLAY)"; font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
-    if !root.mod-supported : Text { text: "Mods need a profile with a mod loader."; wrap: word-wrap; font-family: ThemePalette.body-font; font-size: 12px; color: ThemePalette.muted; }
+    Text { text: @tr("MODS (SELECTED IN PLAY)"); font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
+    if !root.mod-supported : Text { text: @tr("Mods need a profile with a mod loader."); wrap: word-wrap; font-family: ThemePalette.body-font; font-size: 12px; color: ThemePalette.muted; }
     if root.mod-supported : VerticalLayout {
         vertical-stretch: 0; alignment: start; spacing: 8px;
         Rectangle { height: 140px; border-radius: 8px; background: ThemePalette.field; border-width: 1px; border-color: ThemePalette.border; clip: true;
@@ -785,18 +785,18 @@ export component MainWindow inherits Window {
                         label: m; value: root.mod-row-details[i]; selected: root.mod-index == i; entered: 1;
                         clicked => { root.mod-index = i; }
                     }
-                    if root.mod-rows.length == 0 : Text { text: root.busy ? "Loading..." : "No managed mods yet."; font-family: ThemePalette.body-font; font-size: 12px; color: ThemePalette.muted; }
+                    if root.mod-rows.length == 0 : Text { text: root.busy ? @tr("Loading...") : @tr("No managed mods yet."); font-family: ThemePalette.body-font; font-size: 12px; color: ThemePalette.muted; }
                 }
             }
         }
         HorizontalLayout { spacing: 6px;
-            AppButton { horizontal-stretch: 1; label: "On/Off"; small: true; enabled: !root.busy && root.mod-rows.length > 0; clicked => { root.mod-toggle(); } }
-            AppButton { horizontal-stretch: 1; label: "Update"; small: true; enabled: !root.busy && root.mod-rows.length > 0; clicked => { root.mod-update(); } }
-            AppButton { horizontal-stretch: 1; label: "Remove"; small: true; danger: true; enabled: !root.busy && root.mod-rows.length > 0; clicked => { root.mod-remove(); } }
+            AppButton { horizontal-stretch: 1; label: @tr("On/Off"); small: true; enabled: !root.busy && root.mod-rows.length > 0; clicked => { root.mod-toggle(); } }
+            AppButton { horizontal-stretch: 1; label: @tr("Update"); small: true; enabled: !root.busy && root.mod-rows.length > 0; clicked => { root.mod-update(); } }
+            AppButton { horizontal-stretch: 1; label: @tr("Remove"); small: true; danger: true; enabled: !root.busy && root.mod-rows.length > 0; clicked => { root.mod-remove(); } }
         }
         HorizontalLayout { spacing: 6px;
-            AppField { horizontal-stretch: 1; text <=> root.mod-query; placeholder: "Search Modrinth"; enabled: !root.busy; }
-            AppButton { label: "Search"; small: true; enabled: !root.busy && root.mod-query != ""; clicked => { root.mods-search(); } }
+            AppField { horizontal-stretch: 1; text <=> root.mod-query; placeholder: @tr("Search Modrinth"); enabled: !root.busy; }
+            AppButton { label: @tr("Search"); small: true; enabled: !root.busy && root.mod-query != ""; clicked => { root.mods-search(); } }
         }
         Rectangle { height: 120px; border-radius: 8px; background: ThemePalette.field; border-width: 1px; border-color: ThemePalette.border; clip: true;
             ScrollView { x: 4px; y: 4px; width: parent.width - 8px; height: parent.height - 8px;
@@ -805,30 +805,30 @@ export component MainWindow inherits Window {
                         label: r; value: root.mod-result-details[i]; selected: root.mod-result-index == i; entered: 1;
                         clicked => { root.mod-result-index = i; }
                     }
-                    if root.mod-results.length == 0 : Text { text: "Search to see compatible mods."; font-family: ThemePalette.body-font; font-size: 12px; color: ThemePalette.muted; }
+                    if root.mod-results.length == 0 : Text { text: @tr("Search to see compatible mods."); font-family: ThemePalette.body-font; font-size: 12px; color: ThemePalette.muted; }
                 }
             }
         }
-        AppButton { label: "Install selected"; primary: true; enabled: !root.busy && root.mod-results.length > 0; clicked => { root.mod-install(); } }
+        AppButton { label: @tr("Install selected"); primary: true; enabled: !root.busy && root.mod-results.length > 0; clicked => { root.mod-install(); } }
         Text { text: root.mod-status; wrap: word-wrap; font-family: ThemePalette.body-font; font-size: 11px; color: ThemePalette.muted; }
     }
 
                                 }
                                 if root.settings-section == 1 : VerticalLayout {
                                     vertical-stretch: 0; alignment: start; spacing: 12px;
-                                    Text { text: "MICROSOFT ACCOUNT"; font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
+                                    Text { text: @tr("MICROSOFT ACCOUNT"); font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
                                     Text { text: root.account-status; wrap: word-wrap; font-family: ThemePalette.body-font; font-size: 12px; color: ThemePalette.text-color; }
                                     HorizontalLayout { spacing: 6px;
-                                        AppButton { horizontal-stretch: 1; label: "Sign in"; primary: !root.use-microsoft; enabled: !root.busy; clicked => { root.account-action("signin"); } }
-                                        AppButton { horizontal-stretch: 1; label: "Cancel sign-in"; enabled: root.auth-busy; clicked => { root.account-action("cancel"); } }
-                                        AppButton { horizontal-stretch: 1; label: "Sign out"; enabled: !root.busy; clicked => { root.account-action("signout"); } }
+                                        AppButton { horizontal-stretch: 1; label: @tr("Sign in"); primary: !root.use-microsoft; enabled: !root.busy; clicked => { root.account-action("signin"); } }
+                                        AppButton { horizontal-stretch: 1; label: @tr("Cancel sign-in"); enabled: root.auth-busy; clicked => { root.account-action("cancel"); } }
+                                        AppButton { horizontal-stretch: 1; label: @tr("Sign out"); enabled: !root.busy; clicked => { root.account-action("signout"); } }
                                     }
-                                    AppButton { label: "Sign in with embedded window (fallback)"; enabled: !root.busy; clicked => { root.account-action("signin_browser"); } }
-                                    AppSwitch { label: "Use Microsoft for Play"; checked <=> root.use-microsoft; enabled: !root.busy; }
+                                    AppButton { label: @tr("Sign in with embedded window (fallback)"); enabled: !root.busy; clicked => { root.account-action("signin_browser"); } }
+                                    AppSwitch { label: @tr("Use Microsoft for Play"); checked <=> root.use-microsoft; enabled: !root.busy; }
                                     Rectangle { height: 1px; background: ThemePalette.border; }
-                                    Text { text: "OFFLINE PLAYER"; font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
-                                    AppField { text <=> root.local-name; placeholder: "Ingame name"; enabled: !root.busy; }
-                                    Text { text: "Offline play is singleplayer only. Microsoft play verifies your Java entitlement. Switching identity does not delete your game profiles."; wrap: word-wrap; font-family: ThemePalette.body-font; font-size: 11px; color: ThemePalette.muted; }
+                                    Text { text: @tr("OFFLINE PLAYER"); font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
+                                    AppField { text <=> root.local-name; placeholder: @tr("Ingame name"); enabled: !root.busy; }
+                                    Text { text: @tr("Offline play is singleplayer only. Microsoft play verifies your Java entitlement. Switching identity does not delete your game profiles."); wrap: word-wrap; font-family: ThemePalette.body-font; font-size: 11px; color: ThemePalette.muted; }
                                 }
                                 if root.settings-section == 2 : VerticalLayout {
                                     vertical-stretch: 0; alignment: start; spacing: 10px;
@@ -836,7 +836,7 @@ export component MainWindow inherits Window {
                                         choice: choice; selected: choice.id == root.selected-theme; entered: root.entry(i);
                                         clicked => { root.theme-selected(choice.id); }
                                     }
-                                    AppSwitch { label: "Reduce animations"; checked <=> root.reduce-animations; toggled => { root.settings-changed(); } }
+                                    AppSwitch { label: @tr("Reduce animations"); checked <=> root.reduce-animations; toggled => { root.settings-changed(); } }
                                     Text { text: root.theme-status; wrap: word-wrap; font-family: ThemePalette.body-font; font-size: 10px; color: ThemePalette.muted; }
                                 }
                                 Rectangle { vertical-stretch: 1; }

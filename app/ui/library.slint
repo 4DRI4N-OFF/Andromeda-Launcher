@@ -49,7 +49,7 @@ export component LibraryView inherits Rectangle {
     callback account();
     in-out property <string> query;
     out property <bool> has-selection: selected-index >= 0 && selected-index < names.length;
-    out property <string> selected-name: has-selection ? names[selected-index] : "Your library";
+    out property <string> selected-name: has-selection ? names[selected-index] : @tr("Your library");
     property <bool> compact: root.width < 1100px;
     property <bool> short-window: root.height < 760px;
     property <length> sidebar-width: compact ? 178px : 224px;
@@ -60,7 +60,7 @@ export component LibraryView inherits Rectangle {
         border-radius: 26px; border-width: 1px; border-color: #ffffff16;
         background: @linear-gradient(150deg, #ffffff0e, #ffffff04);
         Image { visible: root.show-branding; x: 22px; y: 28px; width: parent.width - 44px; height: 42px; source: @image-url("branding/andromeda-light.svg"); image-fit: contain; }
-        for title[i] in ["Library", "Instances", "Mods", "Settings"] : Rectangle {
+        for title[i] in [@tr("Library"), @tr("Instances"), @tr("Mods"), @tr("Settings")] : Rectangle {
             x: 12px; y: 112px + i * 54px; width: parent.width - 24px; height: 44px;
             border-radius: 22px; border-width: i == 0 ? 1px : 0px; border-color: #ffffff23;
             background: nav-focus.has-focus ? #ffffff24 : i == 0 ? #ffffff15 : nav-touch.has-hover ? #ffffff0a : transparent;
@@ -74,8 +74,8 @@ export component LibraryView inherits Rectangle {
                 Text { text: "A"; font-family: root.body-font; font-size: 15px; font-weight: 600; color: #d6ccf7; horizontal-alignment: center; vertical-alignment: center; }
             }
             Text { x: 60px; y: 13px; width: parent.width - 66px; height: 22px; text: root.player-name; color: #e5e7ed; font-family: root.body-font; font-size: 13px; font-weight: 600; overflow: elide; }
-            Text { x: 60px; y: 36px; width: parent.width - 66px; height: 18px; text: "Account"; color: #9398a8; font-family: root.body-font; font-size: 11px; }
-            profile-focus := FocusScope { accessible-role: button; accessible-label: "Account: " + root.player-name; accessible-action-default => { root.account(); } key-pressed(event) => { if event.text == Key.Return || event.text == " " { root.account(); return accept; } reject } }
+            Text { x: 60px; y: 36px; width: parent.width - 66px; height: 18px; text: @tr("Account"); color: #9398a8; font-family: root.body-font; font-size: 11px; }
+            profile-focus := FocusScope { accessible-role: button; accessible-label: @tr("Account: {}", root.player-name); accessible-action-default => { root.account(); } key-pressed(event) => { if event.text == Key.Return || event.text == " " { root.account(); return accept; } reject } }
             profile-touch := TouchArea { mouse-cursor: pointer; clicked => { profile-focus.focus(); root.account(); } }
         }
     }
@@ -85,17 +85,17 @@ export component LibraryView inherits Rectangle {
         width: parent.width - self.x - (root.show-navigation ? 32px : 0px);
         height: parent.height - self.y - (root.show-navigation ? 30px : 0px);
         property <bool> narrow: self.width < 760px;
-        Text { y: 10px; width: parent.width; height: 42px; text: "Library"; font-family: root.body-font; font-size: 34px; font-weight: 700; color: #f3f4f7; }
-        Text { y: 58px; width: parent.width; height: 22px; text: "Minecraft: Java Edition"; font-family: root.body-font; font-size: 13px; color: #969baa; }
+        Text { y: 10px; width: parent.width; height: 42px; text: @tr("Library"); font-family: root.body-font; font-size: 34px; font-weight: 700; color: #f3f4f7; }
+        Text { y: 58px; width: parent.width; height: 22px; text: @tr("Minecraft: Java Edition"); font-family: root.body-font; font-size: 13px; color: #969baa; }
         search := Rectangle {
             x: parent.narrow ? 0px : parent.width - 420px;
             y: parent.narrow ? 94px : 22px;
             width: parent.narrow ? max(120px, parent.width - 170px) : 244px;
             height: 44px; border-radius: 22px; border-width: 1px; border-color: search-input.has-focus ? #5aafff : #ffffff20; background: #ffffff08;
-            Text { x: 18px; width: parent.width - 36px; text: "Search instances"; color: #858c9e; font-family: root.body-font; font-size: 13px; vertical-alignment: center; visible: root.query == ""; }
-            search-input := TextInput { accessible-label: "Search instances"; x: 18px; width: parent.width - 36px; height: parent.height; text <=> root.query; color: #e9ebf1; font-family: root.body-font; font-size: 13px; vertical-alignment: center; single-line: true; }
+            Text { x: 18px; width: parent.width - 36px; text: @tr("Search instances"); color: #858c9e; font-family: root.body-font; font-size: 13px; vertical-alignment: center; visible: root.query == ""; }
+            search-input := TextInput { accessible-label: @tr("Search instances"); x: 18px; width: parent.width - 36px; height: parent.height; text <=> root.query; color: #e9ebf1; font-family: root.body-font; font-size: 13px; vertical-alignment: center; single-line: true; }
         }
-        PillButton { body-font: root.body-font; reduced-motion: root.reduced-motion; x: parent.width - 158px; y: parent.narrow ? 94px : 22px; width: 158px; label: "+  New instance"; enabled: !root.busy; clicked => { root.create(); } }
+        PillButton { body-font: root.body-font; reduced-motion: root.reduced-motion; x: parent.width - 158px; y: parent.narrow ? 94px : 22px; width: 158px; label: @tr("+  New instance"); enabled: !root.busy; clicked => { root.create(); } }
         hero := Rectangle {
             y: parent.narrow ? 148px : 108px; width: parent.width;
             height: root.short-window ? 176px : min(360px, max(200px, root.height * 0.37));
@@ -106,7 +106,7 @@ export component LibraryView inherits Rectangle {
             Text { x: 28px; y: parent.height - 169px; width: parent.width - 56px; height: 22px; text: root.has-selection ? "CONTINUE PLAYING" : "MAKE IT YOURS"; font-family: root.body-font; font-size: 11px; font-weight: 600; letter-spacing: 1.2px; color: #b1b8ca; }
             Text { x: 28px; y: parent.height - 140px; width: parent.width - 56px; height: 43px; text: root.selected-name; font-family: root.body-font; font-size: content.narrow ? 26px : 34px; font-weight: 700; color: #fafbff; overflow: elide; }
             Text { x: 28px; y: parent.height - 91px; width: parent.width - 56px; height: 22px; text: root.has-selection && root.selected-index < root.details.length ? root.details[root.selected-index] : "Create or select an instance to start playing."; font-family: root.body-font; font-size: 12px; color: #aeb5c7; overflow: elide; }
-            PillButton { body-font: root.body-font; reduced-motion: root.reduced-motion; x: 28px; y: parent.height - 59px; width: 130px; label: root.busy && root.has-selection ? "Preparing…" : "Play"; primary: true; enabled: root.has-selection && !root.busy; clicked => { root.play(); } }
+            PillButton { body-font: root.body-font; reduced-motion: root.reduced-motion; x: 28px; y: parent.height - 59px; width: 130px; label: root.busy && root.has-selection ? @tr("Preparing…") : @tr("Play"); primary: true; enabled: root.has-selection && !root.busy; clicked => { root.play(); } }
         }
         Text { y: hero.y + hero.height + (root.short-window ? 18px : 26px); height: 28px; width: parent.width; text: "Your instances"; font-family: root.body-font; font-size: 20px; font-weight: 600; color: #e7e9f0; }
         list := ScrollView {

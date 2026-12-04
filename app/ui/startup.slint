@@ -129,11 +129,11 @@ export component SplashWindow inherits Window {
     if root.failure != "" : Rectangle { width:100%;height:100%;background:#100b20;
         Text { x:24px;y:parent.height / 2 - 120px;width:parent.width - 48px;height:120px;text:root.failure;wrap:word-wrap;color:white;font-size:16px; }
         Rectangle { x:parent.width / 2 - 210px;y:parent.height / 2 + 48px;width:180px;height:44px;border-radius:10px;background:#5c3f91;
-            Text {text:"Reintentar";color:white;horizontal-alignment:center;vertical-alignment:center;width:100%;height:100%;}
+            Text {text:@tr("Retry");color:white;horizontal-alignment:center;vertical-alignment:center;width:100%;height:100%;}
             TouchArea {clicked=>{root.retry();}}
         }
         Rectangle { x:parent.width / 2 + 30px;y:parent.height / 2 + 48px;width:180px;height:44px;border-radius:10px;background:#30243d;
-            Text {text:"Cerrar";color:white;horizontal-alignment:center;vertical-alignment:center;width:100%;height:100%;}
+            Text {text:@tr("Close");color:white;horizontal-alignment:center;vertical-alignment:center;width:100%;height:100%;}
             TouchArea {clicked=>{root.cancel();}}
         }
     }
