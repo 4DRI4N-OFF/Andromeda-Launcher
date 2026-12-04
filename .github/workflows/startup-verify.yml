@@ -62,14 +62,14 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force "verify-out/logs" | Out-Null
           Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion | Format-Table -AutoSize | Out-String | Out-File "verify-out/logs/gpu.txt"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: startup-verify-out
           path: verify-out
           if-no-files-found: error
           retention-days: 7
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         # Preserve the built candidate even when a later diagnostic fails.
         # The failed job stays failed; an artifact is not approval to publish.
         if: always()
