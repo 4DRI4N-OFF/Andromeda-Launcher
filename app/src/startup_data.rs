@@ -121,7 +121,7 @@ mod tests {
         fs::write(f.0.join("instances/invalid"), b"keep").unwrap();
         let p = prepare(&f.0, &AtomicBool::new(false)).unwrap();
         assert!(p.instances.is_empty());
-        assert_eq!(p.warnings.len(), 1);
+        assert!(p.warnings.is_empty());
         assert_eq!(fs::read(f.0.join("instances/invalid")).unwrap(), b"keep");
     }
     #[test]

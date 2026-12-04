@@ -64,10 +64,7 @@ fn main() -> Result<(), slint::PlatformError> {
         "Loader test [Fabric]".into(),
         "Local test [Quilt]".into(),
     ])));
-    ui.set_theme_status(
-        "Custom packs: data/themes/*.json. Validated locally."
-            .into(),
-    );
+    ui.set_theme_status("Custom packs: data/themes/*.json. Validated locally.".into());
     ui.set_reduce_animations(true);
     ui.set_active_tab(3);
     ui.set_settings_open(true);

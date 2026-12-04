@@ -1,7 +1,7 @@
 //! Microsoft device-code sign-in, the primary path. The launcher shows a code and
 //! a Microsoft link; the user approves in their own browser. No embedded web view.
-use andromeda_core::auth::{self, AuthError, Http, Session};
 use crate::MainWindow;
+use andromeda_core::auth::{self, AuthError, Http, Session};
 use slint::Weak;
 use std::sync::atomic::AtomicBool;
 

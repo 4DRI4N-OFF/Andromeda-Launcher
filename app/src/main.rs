@@ -139,7 +139,13 @@ fn prepare_main(
     }
     ui.set_theme_status(if errors.is_empty() {
         "Custom packs: place validated JSON files in data/themes, then restart.".into()
-    } else { format!("{} invalid theme pack(s) skipped. See the launcher log.", errors.len()).into() });
+    } else {
+        format!(
+            "{} invalid theme pack(s) skipped. See the launcher log.",
+            errors.len()
+        )
+        .into()
+    });
     ui.set_theme_choices(theme_ui::choices(&packs));
     let packs = Rc::new(packs);
     let theme_timer = Rc::new(slint::Timer::default());

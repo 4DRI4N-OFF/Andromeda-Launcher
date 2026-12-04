@@ -17,10 +17,7 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         );
         return Ok(());
     }
-    println!(
-        "Starting local profile {}.",
-        args[1]
-    );
+    println!("Starting local profile {}.", args[1]);
     let status = plan.spawn()?.wait()?;
     if !status.success() {
         return Err(format!("Minecraft exited with {status}; see game/launcher-logs").into());
