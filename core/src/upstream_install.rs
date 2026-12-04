@@ -176,6 +176,9 @@ fn tree(root: &Path, files: &mut Vec<PathBuf>) -> Result<()> {
     }
     Ok(())
 }
+fn hex(bytes: &[u8]) -> String {
+    bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
 fn digest(p: &Path) -> Result<String> {
     plain(p)?;
     let mut f = fs::File::open(p)?;
@@ -188,7 +191,7 @@ fn digest(p: &Path) -> Result<String> {
         }
         h.update(&b[..n]);
     }
-    Ok(format!("{:x}", h.finalize()))
+    Ok(hex(&h.finalize()))
 }
 fn publish(p: &Path, bytes: &[u8]) -> Result<()> {
     use std::io::Write;
@@ -298,7 +301,7 @@ pub fn install_spec(root: &Path, java: &Path, vanilla: &Path, spec: &Spec) -> Re
         }
         let mut bytes = Vec::new();
         r.take(64 * 1024 * 1024 + 1).read_to_end(&mut bytes)?;
-        if bytes.len() > 64 * 1024 * 1024 || format!("{:x}", Sha256::digest(&bytes)) != expected {
+        if bytes.len() > 64 * 1024 * 1024 || hex(&Sha256::digest(&bytes)) != expected {
             return Err("Installer digest mismatch".into());
         }
         publish(&jar, &bytes)?;
