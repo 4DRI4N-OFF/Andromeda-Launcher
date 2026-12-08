@@ -38,7 +38,7 @@ Andromeda is an [Andromeda Labs](https://github.com/4DRI4N-OFF) project in **pre
 
 **Implemented, not fully verified**
 
-- **Microsoft sign-in with Device Code** is the main sign-in button. The embedded-window flow remains as a fallback. The end-to-end flow has not yet been tested against a live Microsoft account.
+- **Microsoft sign-in with Device Code** is the main sign-in button. The embedded-window flow remains as a fallback. Sign-in with a live Microsoft account, session restore after a restart, an authenticated 1.21.11 launch and the account's skin were verified on December 8, 2026.
 - **Loaders:** Fabric, Quilt, Forge and NeoForge for Minecraft 1.21.11 were checked in-game on test instances. LegacyFabric, Babric, Ornithe and LiteLoader for older versions are implemented with tests but have no in-game validation yet. Details in [PHASE5.md](PHASE5.md), which is still a draft.
 - **Modrinth mod manager** per profile: search, verified downloads, required dependencies installed automatically, conflict checks, and enable/disable. A full game launch with mods from this build is not verified yet.
 

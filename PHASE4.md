@@ -4,7 +4,7 @@ This branch adds Microsoft sign-in, protected session storage and authenticated 
 
 ## Registration and flow
 
-The launcher uses the hardcoded public client ID `e38aa735-6b06-4111-9d58-5190f3d754db`. Its ownership is not yet confirmed; see [docs/CLIENT_ID.md](docs/CLIENT_ID.md). The Azure registration was inspected live on November 10, 2026: its name is Andromeda Launcher, its audience supports personal accounts and organizational tenants, and public-client flows are enabled.
+The launcher uses the hardcoded public client ID `e38aa735-6b06-4111-9d58-5190f3d754db`. Ownership and public-client configuration were confirmed on December 8, 2026: the registration is controlled by the project, its audience supports personal accounts and organizational tenants, and public-client flows are enabled. Device Code sign-in, session restore, an authenticated 1.21.11 launch and the account's skin were verified end-to-end on December 8, 2026. See [docs/CLIENT_ID.md](docs/CLIENT_ID.md).
 
 The primary flow is **Device Code**, started by the **Sign in** button. It requests a code from the consumers `devicecode` endpoint, shows the user code and verification link in the account status, opens the link in the default browser, and polls until the user approves, the code expires, or the user cancels. It requests `XboxLive.signin offline_access`. The verification URL is restricted to Microsoft's device-login pages.
 
