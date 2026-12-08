@@ -20,30 +20,10 @@ export struct ThemeChoice {
     text-color: color, display-font: string,
 }
 
-export global ThemePalette {
-    in-out property <bool> reduce-motion: false;
-    in-out property <color> bg: #0a0618;
-    in-out property <color> bg-end: #1c0f38;
-    in-out property <color> panel: #221735e8;
-    in-out property <color> panel-light: #36264de8;
-    in-out property <color> border: #ffffff29;
-    in-out property <color> text-color: #f4effd;
-    in-out property <color> muted: #b9adc9;
-    in-out property <color> accent: #ffc37a;
-    in-out property <color> accent-end: #ff8a4d;
-    in-out property <color> nav-accent: #ffc37a;
-    in-out property <color> list-accent: #ffc37a;
-    in-out property <color> on-accent: #27170c;
-    in-out property <color> field: #171025;
-    in-out property <color> danger: #ff9db1;
-    in-out property <string> body-font: "Inter";
-    in-out property <string> display-font: "Unbounded";
-    in-out property <string> value-font: "Inter";
-    in-out property <string> background-style: "galaxy";
-    in-out property <float> selection-scale: 1;
-    in-out property <float> display-opacity: 1;
-
-}
+// Palette lives in theme.slint so library.slint can use it too; re-exported
+// here because the Rust side reaches it through this file's generated API.
+import { ThemePalette } from "theme.slint";
+export { ThemePalette }
 
 // Critically bounded layout boxes, with physical response inside each box.
 export global InteractionMotion {

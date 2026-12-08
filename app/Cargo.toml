@@ -12,13 +12,24 @@ path = "src/main.rs"
 [dependencies]
 qoi = "0.4"
 andromeda-core = { path = "../core" }
-slint = "1"
+# Skia instead of the default FemtoVG: `backdrop-blur` (liquid-glass panels) is
+# only rendered by the Skia renderer. OpenGL keeps the same GPU requirements as
+# before; `renderer-software` stays available as an explicit fallback.
+slint = { version = "1.19.1", default-features = false, features = [
+    "std",
+    "backend-default",
+    "renderer-skia-opengl",
+    "renderer-software",
+    "accessibility",
+    "compat-1-2",
+    "system-tray",
+] }
 tracing = "0.1"
 tracing-subscriber = "0.3"
 tracing-appender = "0.2"
 
 [build-dependencies]
-slint-build = "1"
+slint-build = "1.19.1"
 
 [target.'cfg(windows)'.dependencies]
 wry = "=0.55.1"
