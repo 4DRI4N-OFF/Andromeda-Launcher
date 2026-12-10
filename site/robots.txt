@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://4dri4n-off.github.io/Andromeda-Launcher/sitemap.xml
