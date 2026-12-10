@@ -11,3 +11,7 @@ phase1.log
 
 
 /resize-proof/
+
+# liquid-glass web demo
+web/node_modules/
+web/dist/
