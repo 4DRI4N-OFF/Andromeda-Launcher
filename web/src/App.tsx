@@ -35,6 +35,8 @@ type Theme = {
   name: string
   image: string
   copy: string
+  surface: string
+  swatches: string[]
   aura: string
   code: string
 }
@@ -46,6 +48,8 @@ const THEMES: Theme[] = [
     name: 'Horizonte',
     image: horizonte,
     copy: 'Low violet surfaces, a muted star field and one amber signal.',
+    surface: 'Violet night / amber signal',
+    swatches: ['#1a1227', '#71509e', '#f2b66b'],
     aura:
       'radial-gradient(65% 90% at 20% 8%, rgba(113, 76, 160, 0.55), transparent 66%), radial-gradient(48% 62% at 94% 72%, rgba(242, 182, 107, 0.25), transparent 72%), radial-gradient(40% 60% at 48% 110%, rgba(40, 105, 120, 0.24), transparent 72%)',
     code: 'HOR / 01',
@@ -56,6 +60,8 @@ const THEMES: Theme[] = [
     name: 'Alba',
     image: alba,
     copy: 'A pale morning: warmer glass, quieter borders and less night in the room.',
+    surface: 'Warm linen / quiet borders',
+    swatches: ['#e7d8c7', '#e59f79', '#52666a'],
     aura:
       'radial-gradient(64% 92% at 15% 0%, rgba(229, 159, 121, 0.48), transparent 65%), radial-gradient(46% 60% at 92% 78%, rgba(166, 181, 188, 0.32), transparent 72%), radial-gradient(42% 58% at 52% 110%, rgba(104, 132, 148, 0.18), transparent 72%)',
     code: 'ALB / 02',
@@ -66,6 +72,8 @@ const THEMES: Theme[] = [
     name: 'Cartógrafo',
     image: cartografo,
     copy: 'Warm paper, darker ink and an atlas for anyone who renames every save.',
+    surface: 'Paper / ink / old maps',
+    swatches: ['#e3d0aa', '#a17641', '#42685c'],
     aura:
       'radial-gradient(64% 92% at 10% 4%, rgba(161, 118, 65, 0.52), transparent 68%), radial-gradient(48% 62% at 92% 72%, rgba(66, 104, 92, 0.36), transparent 74%), radial-gradient(48% 60% at 54% 112%, rgba(133, 78, 50, 0.18), transparent 72%)',
     code: 'CAR / 03',
@@ -186,10 +194,28 @@ function Header({ build, onCopy }: { build: BuildInfo; onCopy: () => void }) {
         </a>
 
         <nav className="primary-nav" aria-label="Primary">
-          <a href="#launcher">The launcher</a>
-          <a href="#themes">Themes</a>
-          <a href="#safety">Under the hood</a>
-          <a href="#download">Download</a>
+          <GlassButtonGroup aria-label="Page sections" className="nav-glass bg-[#0b1117] text-[#f3ecdf]">
+            <GlassButtonGroupItem asChild>
+              <a className="nav-glass__link" href="#launcher">
+                The launcher
+              </a>
+            </GlassButtonGroupItem>
+            <GlassButtonGroupItem asChild>
+              <a className="nav-glass__link" href="#themes">
+                Themes
+              </a>
+            </GlassButtonGroupItem>
+            <GlassButtonGroupItem asChild>
+              <a className="nav-glass__link" href="#safety">
+                Under the hood
+              </a>
+            </GlassButtonGroupItem>
+            <GlassButtonGroupItem asChild>
+              <a className="nav-glass__link" href="#download">
+                Download
+              </a>
+            </GlassButtonGroupItem>
+          </GlassButtonGroup>
         </nav>
 
         <div className="header-actions">
@@ -423,7 +449,6 @@ function Instrument() {
       <div className="section-inner">
         <div className="section-head">
           <div>
-            <p className="eyebrow">01 / The instrument</p>
             <h2 className="section-title">
               A launcher with
               <br />
@@ -462,7 +487,6 @@ function Themes({ narrow }: { narrow: boolean }) {
       <div className="section-inner">
         <div className="section-head">
           <div>
-            <p className="eyebrow">02 / Three skies</p>
             <h2 className="section-title">
               Change the
               <br />
@@ -507,6 +531,20 @@ function Themes({ narrow }: { narrow: boolean }) {
                 />
               ))}
             </div>
+
+            <GlassCard live className="theme-palette">
+              <div className="theme-palette__head">
+                <span>Palette {active.code}</span>
+                <span className="theme-palette__signal" aria-hidden="true" />
+              </div>
+              <p className="theme-palette__name">{active.name}</p>
+              <div className="theme-palette__swatches" aria-hidden="true">
+                {active.swatches.map((swatch) => (
+                  <span key={swatch} style={{ backgroundColor: swatch }} />
+                ))}
+              </div>
+              <p className="theme-palette__surface">{active.surface}</p>
+            </GlassCard>
 
             <div className="theme-window__foot">
               <span>1920 × 1080</span>
@@ -560,7 +598,7 @@ function UnderTheHood({ build }: { build: BuildInfo }) {
               />
             </div>
 
-            <div className="hood-build">
+            <GlassCard className="hood-build">
               <p>
                 Build <span>{build.tag}</span> · Windows x64
               </p>
@@ -595,13 +633,12 @@ function UnderTheHood({ build }: { build: BuildInfo }) {
                   </GlassPopoverClose>
                 </GlassPopoverContent>
               </GlassPopover>
-            </div>
+            </GlassCard>
 
             <p className="settings-caption">Settings / one loader per profile. The glass is the page, not the app.</p>
           </div>
 
           <div className="hood-copy">
-            <p className="eyebrow">03 / Under the hood</p>
             <h2 className="section-title">
               Rust underneath.
               <br />
@@ -647,46 +684,78 @@ function Download({ build, onCopy }: { build: BuildInfo; onCopy: () => void }) {
     <section className="download" id="download" aria-labelledby="download-title">
       <div className="download-sun" aria-hidden="true" />
       <div className="download-inner">
-        <p className="eyebrow">04 / Download</p>
-        <h2 className="download-title" id="download-title">
-          Take your world
-          <br />
-          <em>with you.</em>
-        </h2>
-        <p className="download-lede">
-          The current build is a pre-alpha for Windows x64. Back up your worlds, expect rough edges, and tell us what breaks.
-        </p>
+        <div className="download-copy">
+          <h2 className="download-title" id="download-title">
+            Take your world
+            <br />
+            <em>with you.</em>
+          </h2>
+          <p className="download-lede">
+            The current build is a pre-alpha for Windows x64. Back up your worlds, expect rough edges, and tell us what breaks.
+          </p>
 
-        <div className="download-actions">
-          <GlassButton
-            asChild
-            size="lg"
-            material="tinted"
-            icon={<HugeiconsIcon icon={Download04Icon} />}
-            iconPosition="start"
-            className="bg-[#f2b66b] text-[#1d140a] hover:bg-[#ffd198]"
-          >
-            <a href={build.downloadUrl}>Download {build.tag}</a>
-          </GlassButton>
+          <div className="download-actions">
+            <GlassButton
+              asChild
+              size="lg"
+              material="tinted"
+              icon={<HugeiconsIcon icon={Download04Icon} />}
+              iconPosition="start"
+              className="bg-[#f2b66b] text-[#1d140a] hover:bg-[#ffd198]"
+            >
+              <a href={build.downloadUrl}>Download {build.tag}</a>
+            </GlassButton>
 
-          <GlassButton
-            size="lg"
-            icon={<HugeiconsIcon icon={Copy01Icon} />}
-            iconPosition="start"
-            onClick={onCopy}
-          >
-            Copy download link
-          </GlassButton>
+            <GlassButton
+              size="lg"
+              icon={<HugeiconsIcon icon={Copy01Icon} />}
+              iconPosition="start"
+              onClick={onCopy}
+            >
+              Copy download link
+            </GlassButton>
+          </div>
+
+          <p className="download-note">Windows 10 / 11 · x64 · GPL-3.0-only</p>
         </div>
 
-        <div className="download-meta">
-          <span>{build.tag}</span>
-          <span>{build.size}</span>
-          <span>{build.date}</span>
-          <a href={RELEASES_URL} target="_blank" rel="noreferrer">
-            All releases <HugeiconsIcon icon={ArrowUpRight02Icon} />
-          </a>
-        </div>
+        <GlassCard className="release-card">
+          <div className="release-card__head">
+            <span className="release-card__status">
+              <span className="release-card__signal" aria-hidden="true" />
+              Windows x64
+            </span>
+            <span>Pre-alpha</span>
+          </div>
+          <p className="release-card__tag">{build.tag}</p>
+          <p className="release-card__line">The build in orbit right now.</p>
+
+          <dl className="release-card__rows">
+            <div>
+              <dt>Published</dt>
+              <dd>{build.date}</dd>
+            </div>
+            <div>
+              <dt>Download</dt>
+              <dd>{build.size}</dd>
+            </div>
+            <div>
+              <dt>Runtime</dt>
+              <dd>Rust + Slint</dd>
+            </div>
+            <div>
+              <dt>License</dt>
+              <dd>GPL-3.0-only</dd>
+            </div>
+          </dl>
+
+          <div className="release-card__foot">
+            <span>No installer</span>
+            <a href={RELEASES_URL} target="_blank" rel="noreferrer">
+              All releases <HugeiconsIcon icon={ArrowUpRight02Icon} />
+            </a>
+          </div>
+        </GlassCard>
       </div>
     </section>
   )

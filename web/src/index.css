@@ -275,40 +275,29 @@ button {
   display: flex;
   justify-self: center;
   align-items: center;
-  gap: clamp(20px, 3vw, 40px);
 }
 
-.primary-nav a {
-  position: relative;
+.nav-glass {
+  color: var(--star);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.nav-glass__link {
   color: var(--mist);
   font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.15em;
+  font-size: 9px;
+  letter-spacing: 0.13em;
   text-decoration: none;
   text-transform: uppercase;
   transition: color 0.25s ease;
 }
 
-.primary-nav a::after {
-  position: absolute;
-  right: 0;
-  bottom: -7px;
-  left: 0;
-  height: 1px;
-  background: var(--amber);
-  content: "";
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.35s var(--ease);
-}
-
-.primary-nav a:hover {
+.nav-glass__link:hover,
+.nav-glass__link:focus-visible {
   color: var(--star);
-}
-
-.primary-nav a:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
 }
 
 .header-actions {
@@ -848,28 +837,6 @@ button {
   gap: clamp(34px, 6vw, 110px);
 }
 
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin: 0 0 18px;
-  color: var(--amber);
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.18em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.eyebrow::before {
-  width: 22px;
-  height: 1px;
-  flex-shrink: 0;
-  background: currentColor;
-  content: "";
-  opacity: 0.72;
-}
-
 .section-title {
   margin: 0;
   color: var(--star);
@@ -1039,6 +1006,69 @@ button {
   transform: scale(1);
 }
 
+.theme-palette {
+  position: absolute;
+  right: 18px;
+  bottom: 48px;
+  z-index: 2;
+  width: 236px;
+  padding: 14px 16px 16px;
+  color: var(--star);
+  pointer-events: none;
+}
+
+.theme-palette__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(243, 236, 223, 0.52);
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.theme-palette__signal {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 0 3px rgba(242, 182, 107, 0.12);
+}
+
+.theme-palette__name {
+  margin: 10px 0 12px;
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.theme-palette__swatches {
+  display: flex;
+  gap: 5px;
+}
+
+.theme-palette__swatches span {
+  height: 20px;
+  flex: 1;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 7px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.theme-palette__surface {
+  margin: 10px 0 0;
+  color: rgba(243, 236, 223, 0.58);
+  font-family: var(--mono);
+  font-size: 7.2px;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
 .theme-controls {
   position: relative;
   z-index: 3;
@@ -1117,11 +1147,9 @@ button {
   z-index: 3;
   display: flex;
   align-items: center;
-  gap: 12px;
-  border: 1px solid rgba(185, 213, 218, 0.17);
-  border-radius: 999px;
-  background: rgba(3, 8, 12, 0.62);
-  padding: 6px 6px 6px 14px;
+  gap: 14px;
+  border-radius: 20px;
+  padding: 10px 10px 10px 18px;
 }
 
 .hood-build > p {
@@ -1276,32 +1304,27 @@ button {
 .download-inner {
   position: relative;
   z-index: 1;
-  max-width: 1200px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
+  align-items: center;
+  gap: clamp(48px, 7vw, 100px);
+  max-width: 1280px;
   margin: 0 auto;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  padding: clamp(64px, 9vw, 116px) clamp(16px, 4vw, 54px);
-  text-align: center;
+  padding: clamp(56px, 8vw, 104px) clamp(16px, 4vw, 54px);
+  text-align: left;
 }
 
-.download .eyebrow {
-  justify-content: center;
-}
-
-.download .eyebrow::after {
-  width: 22px;
-  height: 1px;
-  flex-shrink: 0;
-  background: currentColor;
-  content: "";
-  opacity: 0.72;
+.download-copy {
+  min-width: 0;
 }
 
 .download-title {
   margin: 0;
   color: var(--star);
   font-family: var(--display);
-  font-size: clamp(3.2rem, 8vw, 8.35rem);
+  font-size: clamp(3.2rem, 6.8vw, 7.4rem);
   font-weight: 600;
   letter-spacing: -0.075em;
   line-height: 0.85;
@@ -1317,8 +1340,8 @@ button {
 }
 
 .download-lede {
-  max-width: 52ch;
-  margin: 26px auto 0;
+  max-width: 46ch;
+  margin: 26px 0 0;
   color: var(--mist);
   font-size: clamp(1rem, 1.15vw, 1.07rem);
   line-height: 1.6;
@@ -1327,18 +1350,13 @@ button {
 .download-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
   margin-top: 32px;
 }
 
-.download-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px 18px;
-  margin-top: 26px;
+.download-note {
+  margin: 22px 0 0;
   color: var(--faint);
   font-family: var(--mono);
   font-size: 8px;
@@ -1347,26 +1365,115 @@ button {
   text-transform: uppercase;
 }
 
-.download-meta span + span::before {
-  margin-right: 18px;
-  color: var(--line-strong);
-  content: "/";
+.release-card {
+  justify-self: end;
+  width: 100%;
+  max-width: 392px;
+  padding: 26px;
+  color: var(--star);
 }
 
-.download-meta a {
+.release-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: rgba(243, 236, 223, 0.56);
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.release-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--star);
+}
+
+.release-card__signal {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 0 3px rgba(242, 182, 107, 0.12);
+}
+
+.release-card__tag {
+  margin: 28px 0 0;
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 2.4vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.release-card__line {
+  margin: 9px 0 0;
+  color: var(--mist);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.release-card__rows {
+  margin: 24px 0 0;
+  border-top: 1px solid rgba(236, 227, 210, 0.14);
+}
+
+.release-card__rows div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid rgba(236, 227, 210, 0.1);
+  padding: 10px 0;
+}
+
+.release-card__rows dt {
+  color: rgba(243, 236, 223, 0.45);
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.release-card__rows dd {
+  margin: 0;
+  color: rgba(243, 236, 223, 0.88);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  text-align: right;
+}
+
+.release-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+  color: rgba(243, 236, 223, 0.45);
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.release-card__foot a {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  border-bottom: 1px solid var(--line-strong);
-  color: var(--star);
+  color: var(--amber);
   text-decoration: none;
 }
 
-.download-meta a:hover {
-  color: var(--amber);
+.release-card__foot a:hover {
+  color: var(--star);
 }
 
-.download-meta svg {
+.release-card__foot svg {
   width: 11px;
   height: 11px;
 }
@@ -1539,6 +1646,30 @@ button {
     max-width: 700px;
   }
 
+  .download-inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    text-align: center;
+  }
+
+  .download-lede {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .download-actions {
+    justify-content: center;
+  }
+
+  .download-note {
+    text-align: center;
+  }
+
+  .release-card {
+    justify-self: center;
+    max-width: 520px;
+  }
+
   .footer-grid {
     grid-template-columns: 1.4fr repeat(3, minmax(0, 0.5fr));
   }
@@ -1614,6 +1745,10 @@ button {
     border-radius: 12px;
   }
 
+  .theme-palette {
+    display: none;
+  }
+
   .theme-controls {
     margin-top: 18px;
     padding: 0 4px 4px;
@@ -1622,6 +1757,8 @@ button {
   .hood-build {
     right: 10px;
     bottom: 10px;
+    gap: 0;
+    padding: 6px;
   }
 
   .hood-build > p {
@@ -1733,8 +1870,8 @@ button {
     margin-top: 22px;
   }
 
-  .download-meta span + span::before {
-    margin-right: 12px;
+  .release-card {
+    padding: 22px;
   }
 }
 
@@ -1781,13 +1918,8 @@ button {
     font-size: 7px;
   }
 
-  .download-meta {
-    gap: 8px 10px;
-    font-size: 7.2px;
-  }
-
-  .download-meta span + span::before {
-    margin-right: 9px;
+  .release-card__rows div {
+    padding: 9px 0;
   }
 }
 
