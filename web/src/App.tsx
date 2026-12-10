@@ -18,11 +18,12 @@ import { GlassButton, GlassButtonGroup, GlassButtonGroupItem, GlassCard, GlassTa
 import { GlassPopover, GlassPopoverClose, GlassPopoverContent, GlassPopoverDescription, GlassPopoverTitle, GlassPopoverTrigger } from '@/components/liquid-glass/glass-popover'
 import { GlassToaster, toast } from '@/components/liquid-glass/glass-toast'
 
+import logo from '@/assets/andromeda-logo.svg'
 import alba from '@/assets/screens/alba.png'
 import cartografo from '@/assets/screens/cartografo.png'
 import horizonte from '@/assets/screens/horizonte.png'
 import settings from '@/assets/screens/settings.png'
-import { OrbitMark, Planet, Scene } from './scene'
+import { Planet, Scene } from './scene'
 
 const GITHUB_URL = 'https://github.com/4DRI4N-OFF/Andromeda-Launcher'
 const RELEASES_URL = `${GITHUB_URL}/releases`
@@ -188,8 +189,7 @@ function Header({ build, onCopy }: { build: BuildInfo; onCopy: () => void }) {
     <header className="site-header">
       <div className="header-shell">
         <a className="brand" href="#top" aria-label="Andromeda, back to top">
-          <OrbitMark className="brand__mark" />
-          <span className="brand__name">ANDROMEDA</span>
+          <img className="brand__logo" src={logo} alt="" width="848" height="138" />
           <span className="brand__sub">LAUNCHER</span>
         </a>
 
@@ -768,8 +768,7 @@ function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <a className="brand" href="#top" aria-label="Andromeda, back to top">
-              <OrbitMark className="brand__mark" />
-              <span className="brand__name">ANDROMEDA</span>
+              <img className="brand__logo" src={logo} alt="" width="848" height="138" />
             </a>
             <p>A quieter way to keep Minecraft. Built by people who rename every save.</p>
           </div>

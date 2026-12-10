@@ -241,23 +241,10 @@ button {
   text-decoration: none;
 }
 
-.brand__mark {
-  width: 32px;
-  height: 32px;
-  color: var(--amber);
-  transition: transform 0.6s var(--ease);
-}
-
-.brand:hover .brand__mark {
-  transform: rotate(-18deg);
-}
-
-.brand__name {
-  font-family: var(--display);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  line-height: 1;
+.brand__logo {
+  display: block;
+  width: auto;
+  height: 34px;
 }
 
 .brand__sub {
@@ -1880,14 +1867,8 @@ button {
     gap: 8px;
   }
 
-  .brand__mark {
-    width: 26px;
-    height: 26px;
-  }
-
-  .brand__name {
-    font-size: 14px;
-    letter-spacing: 0.12em;
+  .brand__logo {
+    height: 24px;
   }
 
   .header-shell {
