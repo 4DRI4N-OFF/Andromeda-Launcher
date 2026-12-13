@@ -10,7 +10,6 @@ name = "andromeda"
 path = "src/main.rs"
 
 [dependencies]
-qoi = "0.4"
 andromeda-core = { path = "../core" }
 # Skia instead of the default FemtoVG: `backdrop-blur` (liquid-glass panels) is
 # only rendered by the Skia renderer. OpenGL keeps the same GPU requirements as
