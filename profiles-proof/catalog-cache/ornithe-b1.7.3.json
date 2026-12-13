@@ -1,0 +1,166 @@
+[ {
+  "loader" : {
+    "version" : "0.1.2",
+    "stable" : true,
+    "maven" : "net.ornithemc:ornithe-loader:0.1.2"
+  },
+  "calamus" : {
+    "version" : "b1.7.3-client",
+    "stable" : true,
+    "maven" : "net.ornithemc:calamus:b1.7.3-client",
+    "gameVersion" : "b1.7.3",
+    "environment" : "client"
+  },
+  "launcherMeta" : {
+    "version" : 1,
+    "libraries" : {
+      "client" : [ ],
+      "common" : [ {
+        "name" : "net.ornithemc:nester:1.0.0",
+        "url" : "https://maven.ornithemc.net/releases/"
+      }, {
+        "name" : "net.fabricmc:tiny-mappings-parser:0.3.0+build.17",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "net.fabricmc:sponge-mixin:0.11.4+mixin.0.8.5",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "net.fabricmc:tiny-remapper:0.8.2",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "net.fabricmc:access-widener:2.1.0",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "org.ow2.asm:asm:9.3",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "org.ow2.asm:asm-analysis:9.3",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "org.ow2.asm:asm-commons:9.3",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "org.ow2.asm:asm-tree:9.3",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "org.ow2.asm:asm-util:9.3",
+        "url" : "https://maven.fabricmc.net/"
+      } ],
+      "server" : [ ]
+    },
+    "mainClass" : {
+      "client" : "net.ornithemc.loader.impl.launch.knot.KnotClient",
+      "server" : "net.ornithemc.loader.impl.launch.knot.KnotServer"
+    }
+  }
+}, {
+  "loader" : {
+    "version" : "0.1.1",
+    "stable" : false,
+    "maven" : "net.ornithemc:ornithe-loader:0.1.1"
+  },
+  "calamus" : {
+    "version" : "b1.7.3-client",
+    "stable" : true,
+    "maven" : "net.ornithemc:calamus:b1.7.3-client",
+    "gameVersion" : "b1.7.3",
+    "environment" : "client"
+  },
+  "launcherMeta" : {
+    "version" : 1,
+    "libraries" : {
+      "client" : [ ],
+      "common" : [ {
+        "name" : "net.ornithemc:nester:0.4.2",
+        "url" : "https://maven.ornithemc.net/releases/"
+      }, {
+        "name" : "net.fabricmc:tiny-mappings-parser:0.3.0+build.17",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "net.fabricmc:sponge-mixin:0.11.4+mixin.0.8.5",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "net.fabricmc:tiny-remapper:0.8.2",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "net.fabricmc:access-widener:2.1.0",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "org.ow2.asm:asm:9.3",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "org.ow2.asm:asm-analysis:9.3",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "org.ow2.asm:asm-commons:9.3",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "org.ow2.asm:asm-tree:9.3",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "org.ow2.asm:asm-util:9.3",
+        "url" : "https://maven.fabricmc.net/"
+      } ],
+      "server" : [ ]
+    },
+    "mainClass" : {
+      "client" : "net.ornithemc.loader.impl.launch.knot.KnotClient",
+      "server" : "net.ornithemc.loader.impl.launch.knot.KnotServer"
+    }
+  }
+}, {
+  "loader" : {
+    "version" : "0.1.0",
+    "stable" : false,
+    "maven" : "net.ornithemc:ornithe-loader:0.1.0"
+  },
+  "calamus" : {
+    "version" : "b1.7.3-client",
+    "stable" : true,
+    "maven" : "net.ornithemc:calamus:b1.7.3-client",
+    "gameVersion" : "b1.7.3",
+    "environment" : "client"
+  },
+  "launcherMeta" : {
+    "version" : 1,
+    "libraries" : {
+      "client" : [ ],
+      "common" : [ {
+        "name" : "net.ornithemc:nester:0.4.1",
+        "url" : "https://maven.ornithemc.net/releases/"
+      }, {
+        "name" : "net.fabricmc:tiny-mappings-parser:0.3.0+build.17",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "net.fabricmc:sponge-mixin:0.11.4+mixin.0.8.5",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "net.fabricmc:tiny-remapper:0.8.2",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "net.fabricmc:access-widener:2.1.0",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "org.ow2.asm:asm:9.3",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "org.ow2.asm:asm-analysis:9.3",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "org.ow2.asm:asm-commons:9.3",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "org.ow2.asm:asm-tree:9.3",
+        "url" : "https://maven.fabricmc.net/"
+      }, {
+        "name" : "org.ow2.asm:asm-util:9.3",
+        "url" : "https://maven.fabricmc.net/"
+      } ],
+      "server" : [ ]
+    },
+    "mainClass" : {
+      "client" : "net.ornithemc.loader.impl.launch.knot.KnotClient",
+      "server" : "net.ornithemc.loader.impl.launch.knot.KnotServer"
+    }
+  }
+} ]

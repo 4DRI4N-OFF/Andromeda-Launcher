@@ -69,7 +69,7 @@ component AppButton inherits Rectangle {
     in property <bool> small: false;
     callback clicked;
 
-    height: small ? 30px : 38px;
+    height: small ? 32px : 40px;
     clip: true;
     opacity: enabled ? 1.0 : 0.45;
     press := SpringValue { target: ta.pressed && root.enabled ? 1 : 0; }
@@ -125,7 +125,7 @@ component AppField inherits Rectangle {
     in-out property <bool> enabled: true;
 
     focus-motion := SpringValue { target: field.has-focus ? 1 : 0; }
-    height: 34px;
+    height: 40px;
     border-radius: 8px;
     border-width: 1px + min(1, max(0, focus-motion.value)) * 1px;
     clip: true;
@@ -319,7 +319,7 @@ component SectionRow inherits Rectangle {
     in property <bool> selected;
     in property <float> entered: 1;
     callback clicked;
-    height: root.width < 240px ? 66px : 46px; border-radius: 14px; clip: true;
+    height: root.width < 240px ? 66px : 40px; border-radius: 14px; clip: true;
     background: selected ? ThemePalette.panel-light : hit.has-hover ? ThemePalette.field : transparent;
     border-width: 1px; border-color: selected ? ThemePalette.nav-accent : transparent;
     opacity: min(1, max(0, entered));
@@ -624,7 +624,7 @@ export component MainWindow inherits Window {
                         alignment: center;
                         AppButton {
                             width: 420px;
-                            height: 56px;
+                            height: 48px;
                             label: root.launch-busy
                                 ? @tr("Working...")
                                 : root.use-microsoft
@@ -695,7 +695,7 @@ export component MainWindow inherits Window {
                     GlassPanel {
                         horizontal-stretch: 1;
                         ScrollView { x: root.width < 1100px ? 22px : 44px; y: root.width < 1100px ? 22px : 40px; width: parent.width - (root.width < 1100px ? 44px : 88px); height: parent.height - (root.width < 1100px ? 44px : 80px);
-                            VerticalLayout { spacing: 24px; alignment: start; padding-right: 12px;
+                            VerticalLayout { spacing: 20px; alignment: start; padding-right: 12px;
                                 Text { text: @tr("SETTINGS / ") + (root.settings-section == 0 ? @tr("PROFILES") : root.settings-section == 1 ? @tr("PLAYER") : @tr("APPEARANCE")); font-family: ThemePalette.value-font; font-size: 11px; letter-spacing: 3px; color: ThemePalette.accent; }
                                 Text { text: root.settings-section == 0 ? @tr("Profiles") : root.settings-section == 1 ? @tr("Account & player") : @tr("Appearance"); font-family: ThemePalette.display-font; opacity: ThemePalette.display-opacity; font-size: root.width < 1000px ? 28px : 48px; font-weight: 800; color: ThemePalette.text-color; }
                                 Text { text: root.settings-section == 0 ? @tr("Create a profile or manage the one selected in Play. Each profile keeps its own game files.") : root.settings-section == 1 ? @tr("Choose your Play identity. Microsoft sign-in and the offline player name belong together here.") : @tr("Choose a theme and how much motion you want. The same layout and settings work across all themes."); wrap: word-wrap; font-family: ThemePalette.body-font; font-size: 12px; color: ThemePalette.muted; }
@@ -704,7 +704,7 @@ export component MainWindow inherits Window {
                                     Text { text: @tr("NEW PROFILE / COPY NAME"); font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
                                     AppField { text <=> root.instance-name; placeholder: @tr("Profile name"); enabled: !root.busy; }
                                     Text { text: @tr("GAME VERSION"); font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
-                                    HorizontalLayout { spacing: 6px;
+                                    HorizontalLayout { spacing: 8px;
                                         for f[i] in [@tr("Stable"), @tr("Snapshots"), @tr("Old"), @tr("All")] : AppButton {
                                             horizontal-stretch: 1; label: f; small: true; primary: root.version-filter == i; enabled: !root.busy;
                                             clicked => { root.version-filter = i; root.version-index = 0; root.version-refresh(i); }
@@ -722,7 +722,7 @@ export component MainWindow inherits Window {
                                         }
                                     }
                                     Text { text: @tr("LOADER (ONE PER PROFILE)"); font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
-                                    HorizontalLayout { spacing: 6px;
+                                    HorizontalLayout { spacing: 8px;
                                         for loader[i] in ["Vanilla", "Fabric", "Quilt", "Forge", "NeoForge", "LegacyFabric", "Babric", "Ornithe", "LiteLoader"] : AppButton {
                                             horizontal-stretch: 1; label: loader; small: true; primary: root.loader-index == i; enabled: !root.busy && (i == 0 || root.loader-available[i]);
                                             clicked => { root.loader-index = i; root.loader-version-index = 0; root.loader-picked(i); }
@@ -747,7 +747,7 @@ export component MainWindow inherits Window {
                                     Text { text: @tr("SELECTED IN PLAY"); font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
                                     Text { text: root.current-profile; wrap: word-wrap; font-family: ThemePalette.body-font; font-size: 14px; font-weight: 600; color: ThemePalette.text-color; }
                                     Text { text: @tr("Duplicate uses the name above. Trash is reversible. The default profile cannot be duplicated or trashed here."); wrap: word-wrap; font-family: ThemePalette.body-font; font-size: 11px; color: ThemePalette.muted; }
-                                    HorizontalLayout { spacing: 6px;
+                                    HorizontalLayout { spacing: 8px;
                                         AppButton { horizontal-stretch: 1; label: @tr("Duplicate"); small: true; enabled: !root.busy && root.instance-index > 0; clicked => { root.manage-instance("duplicate", root.instance-name); } }
                                         AppButton { horizontal-stretch: 1; label: root.trash-armed ? @tr("Confirm trash") : @tr("Move to trash"); small: true; danger: true; enabled: !root.busy && root.instance-index > 0; clicked => { root.manage-instance("trash", ""); } }
                                         AppButton { horizontal-stretch: 1; label: @tr("Undo trash"); small: true; enabled: !root.busy && root.can-restore; clicked => { root.manage-instance("restore", ""); } }
@@ -769,14 +769,14 @@ export component MainWindow inherits Window {
                 }
             }
         }
-        HorizontalLayout { spacing: 6px;
+        HorizontalLayout { spacing: 8px;
             AppButton { horizontal-stretch: 1; label: @tr("On/Off"); small: true; enabled: !root.busy && root.mod-rows.length > 0; clicked => { root.mod-toggle(); } }
             AppButton { horizontal-stretch: 1; label: @tr("Update"); small: true; enabled: !root.busy && root.mod-rows.length > 0; clicked => { root.mod-update(); } }
             AppButton { horizontal-stretch: 1; label: @tr("Remove"); small: true; danger: true; enabled: !root.busy && root.mod-rows.length > 0; clicked => { root.mod-remove(); } }
         }
-        HorizontalLayout { spacing: 6px;
+        HorizontalLayout { spacing: 8px;
             AppField { horizontal-stretch: 1; text <=> root.mod-query; placeholder: @tr("Search Modrinth"); enabled: !root.busy; }
-            AppButton { label: @tr("Search"); small: true; enabled: !root.busy && root.mod-query != ""; clicked => { root.mods-search(); } }
+            AppButton { label: @tr("Search"); enabled: !root.busy && root.mod-query != ""; clicked => { root.mods-search(); } }
         }
         Rectangle { height: 120px; border-radius: 8px; background: ThemePalette.field; border-width: 1px; border-color: ThemePalette.border; clip: true;
             ScrollView { x: 4px; y: 4px; width: parent.width - 8px; height: parent.height - 8px;
@@ -798,7 +798,7 @@ export component MainWindow inherits Window {
                                     vertical-stretch: 0; alignment: start; spacing: 12px;
                                     Text { text: @tr("MICROSOFT ACCOUNT"); font-family: ThemePalette.body-font; font-size: 10px; letter-spacing: 1px; color: ThemePalette.nav-accent; }
                                     Text { text: root.account-status; wrap: word-wrap; font-family: ThemePalette.body-font; font-size: 12px; color: ThemePalette.text-color; }
-                                    HorizontalLayout { spacing: 6px;
+                                    HorizontalLayout { spacing: 8px;
                                         AppButton { horizontal-stretch: 1; label: @tr("Sign in"); primary: !root.use-microsoft; enabled: !root.busy; clicked => { root.account-action("signin"); } }
                                         AppButton { horizontal-stretch: 1; label: @tr("Cancel sign-in"); enabled: root.auth-busy; clicked => { root.account-action("cancel"); } }
                                         AppButton { horizontal-stretch: 1; label: @tr("Sign out"); enabled: !root.busy; clicked => { root.account-action("signout"); } }

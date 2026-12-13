@@ -31,7 +31,9 @@ component PillButton inherits Rectangle {
     in property <bool> enabled: true;
     in property <bool> reduced-motion: false;
     callback clicked();
-    height: 44px;
+    // One height per row: 48px (lg) — both uses are a primary action or sit in
+    // the 48px search row. The liquid-glass scale is 32/40/48, never 44.
+    height: 48px;
     border-radius: self.height / 2;
     border-width: 1px;
     border-color: focus.has-focus ? ThemePalette.accent
@@ -102,13 +104,13 @@ export component LibraryView inherits Rectangle {
         radius: 26px; blur: 26px; tint-alpha: 0.55;
         Image { visible: root.show-branding; x: 22px; y: 28px; width: parent.width - 44px; height: 42px; source: @image-url("branding/andromeda-light.svg"); image-fit: contain; colorize: ThemePalette.text-color; }
         for title[i] in [@tr("Library"), @tr("Instances"), @tr("Mods"), @tr("Settings")] : Rectangle {
-            x: 12px; y: 112px + i * 54px; width: parent.width - 24px; height: 44px;
-            border-radius: 22px; border-width: i == 0 ? 1px : 0px; border-color: i == 0 ? ThemePalette.border : transparent;
+            x: 12px; y: 112px + i * 52px; width: parent.width - 24px; height: 40px;
+            border-radius: 20px; border-width: i == 0 ? 1px : 0px; border-color: i == 0 ? ThemePalette.border : transparent;
             background: nav-focus.has-focus ? ThemePalette.panel-light
                 : i == 0 ? ThemePalette.panel-light
                 : nav-touch.has-hover ? ThemePalette.panel-light.with-alpha(0.6)
                 : transparent;
-            Text { x: 18px; width: parent.width - 36px; text: title; font-family: ThemePalette.body-font; font-size: 14px; font-weight: i == 0 ? 600 : 400; color: i == 0 ? ThemePalette.text-color : ThemePalette.muted; vertical-alignment: center; }
+            Text { x: 18px; y: 0px; height: parent.height; width: parent.width - 36px; text: title; font-family: ThemePalette.body-font; font-size: 14px; font-weight: i == 0 ? 600 : 400; color: i == 0 ? ThemePalette.text-color : ThemePalette.muted; vertical-alignment: center; }
             nav-focus := FocusScope { accessible-role: button; accessible-label: title; accessible-action-default => { root.navigate(i); } key-pressed(event) => { if event.text == Key.Return || event.text == " " { root.navigate(i); return accept; } reject } }
             nav-touch := TouchArea { mouse-cursor: pointer; clicked => { nav-focus.focus(); root.navigate(i); } }
         }
@@ -134,14 +136,14 @@ export component LibraryView inherits Rectangle {
             x: parent.narrow ? 0px : parent.width - 420px;
             y: parent.narrow ? 94px : 22px;
             width: parent.narrow ? max(120px, parent.width - 170px) : 244px;
-            height: 44px; radius: 22px; blur: 18px; tint: ThemePalette.field; tint-alpha: 0.7;
+            height: 48px; radius: 24px; blur: 18px; tint: ThemePalette.field; tint-alpha: 0.7;
             border-color: search-input.has-focus ? ThemePalette.accent : ThemePalette.border;
             Text { x: 18px; width: parent.width - 36px; text: @tr("Search instances"); color: ThemePalette.muted; font-family: ThemePalette.body-font; font-size: 13px; vertical-alignment: center; visible: root.query == ""; }
             search-input := TextInput { accessible-label: @tr("Search instances"); x: 18px; width: parent.width - 36px; height: parent.height; text <=> root.query; color: ThemePalette.text-color; font-family: ThemePalette.body-font; font-size: 13px; vertical-alignment: center; single-line: true; }
         }
         PillButton { reduced-motion: root.reduced-motion; x: parent.width - 158px; y: parent.narrow ? 94px : 22px; width: 158px; label: @tr("+  New instance"); enabled: !root.busy; clicked => { root.create(); } }
         hero := GlassSurface {
-            y: parent.narrow ? 148px : 108px; width: parent.width;
+            y: parent.narrow ? 156px : 108px; width: parent.width;
             height: root.short-window ? 176px : min(360px, max(200px, root.height * 0.37));
             radius: 28px; blur: 30px; tint: ThemePalette.bg; tint-alpha: 0.7;
             Image { x: parent.width * 0.29; width: parent.width * 0.71; height: parent.height; source: @image-url("landscape.svg"); image-fit: cover; opacity: 0.58; }
