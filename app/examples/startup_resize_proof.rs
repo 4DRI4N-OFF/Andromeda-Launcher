@@ -1,3 +1,4 @@
+#![allow(deprecated)] // slint inline-import emits a deprecated fallback const in this proof target; no behavior change
 //! Deterministic actual Slint UI proof. No native windows, accounts or launch.
 use slint::{
     platform::{
